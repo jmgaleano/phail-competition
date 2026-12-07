@@ -1,0 +1,74 @@
+# Secrets, credentials, and environment variables (NEVER commit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*secret*
+*token*
+*credential*
+api_key*
+positronic_key*
+.positronic/
+
+# Model weights, checkpoints, and large binary artifacts
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.engine
+*.trt
+*.gguf
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.zst
+weights/
+checkpoints/
+models/
+hf_cache/
+.cache/
+
+# Local eval outputs, datasets, videos, and logs
+evals/*
+!evals/.gitkeep
+*.log
+*.mp4
+*.mkv
+*.avi
+*.webm
+*.parquet
+*.arrow
+*.mcap
+*.bag
+
+# Upstream reference clone (managed separately via git clone)
+reference/positronic/
+
+# Python / uv / tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

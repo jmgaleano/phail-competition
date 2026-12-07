@@ -1,0 +1,18 @@
+# Exclude everything by default, then allowlist only the tiny files needed by
+# policies/flux3-action/Dockerfile so build context transfer stays <5 MB.
+*
+!policies/flux3-action/
+!policies/flux3-action/**
+!reference/positronic/pyproject.toml
+!reference/positronic/uv.lock
+!reference/positronic/client/pyproject.toml
+!reference/positronic/wire/
+!reference/positronic/wire/**
+!reference/positronic/model_server/
+!reference/positronic/model_server/**
+!reference/positronic/vocabulary/pyproject.toml
+!reference/positronic/evals/pyproject.toml
+!reference/positronic/docker/install-model-server-deps.sh
+**/__pycache__/
+**/*.py[cod]
+**/tests/

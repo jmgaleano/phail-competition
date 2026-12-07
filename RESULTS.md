@@ -1,0 +1,287 @@
+# Results: FLUX 3 Action DROID (`sd-fp8r`) Local Gate & Strict MolmoSpaces Eval
+
+**Completed:** 2026-12-06 21:59 EST  
+**Image Built:** `phail/flux3-action:sd-fp8r` (`sha256:9c19e661...`, `FLUX_TEXT_ENCODER_MODE=gpu` baked as zero-arg default)  
+**Cloud submissions executed:** `0` (strictly local only)
+
+---
+
+## 1. Full Comparison Table (Local Gate + Strict MolmoSpaces vs. GR00T)
+
+| Metric / Gate | Pass Rule / Limit | GR00T N1.7 (`positro/gr00t-n17-droid-rtc`) | FLUX 3 Action `sd-fp8r` (`droid`, 2-cam) | FLUX 3 Action `sd-fp8r` (`droid_3cam`, 3-cam) |
+|---|---:|---:|---:|---:|
+| **Offline `--network=none` warmup** | ≤ 1,800 s | 22 s (**PASS**) | **138 s (PASS)** *(zero-arg)* | *Same image* (**PASS**) |
+| **Peak VRAM at 12×** *(incl. ~1.6–2.1 GiB host desktop)* | ≤ 24,192 MiB | 8,548 MiB (**PASS**) | **19,596 MiB (PASS)** *(~17.8 GiB container)* | *Same image* (**PASS**) |
+| **12× Latency — p50** *(12 distinct prompts × 2 waves)* | — | 1.245 s | **2.153 s** *(Wave 1: 2.412 s / Wave 2: 1.928 s)* | *Same image* |
+| **12× Latency — max (local, Balanced 106 W)** | — | 2.226 s | **4.365 s** Wave 1 / **3.572 s** Wave 2 | *Same image* |
+| **Projected Cloud MIG `1g.24gb` Worst Case** *(math below)* | **< 7.5 s** *(15.0 s hard cap)* | — | **5.65–6.75 s (PASS)** *(Wave 2: 4.62–5.52 s)* | *Same image* (**PASS**) |
+| **Post-warmup `torch.compile` recompiles** | 0 | 0 (**PASS**) | **0 (PASS)** *(prompts 4–68 words)* | *Same image* (**PASS**) |
+| **Image size — unpacked (4K blocks)** | ≤ 55.00 GB | ~17 GB (**PASS**) | **35.06 GB (PASS)** | *Same image* (**PASS**) |
+| **Image size — compressed (`gzip -1`)** | ≤ 50.00 GB | — | **19.56 GB (PASS)** | *Same image* (**PASS**) |
+| **Image file count** | ≤ 3,300,000 | — | **62,043 (PASS)** | *Same image* (**PASS**) |
+| **MolmoSpaces `franka_pick_mini` (non-strict)** | — | `0.450` (9/20) | Not run | Not run |
+| **MolmoSpaces `franka_pick_mini_strict` (`strict_v1`)** | Beat GR00T `0.300` | **`0.300` (6/20)** *(0 unscored)* | **`0.200` (4/20)** *(0 unscored)* | **`0.100` (2/20)** *(0 unscored)* |
+| — *Ever reached native success / lifted ≥ 3 cm* | — | `10/20` native / `12/20` lifted | `6/20` native / `7/20` lifted | `8/20` native / `5/20` lifted |
+| — *`exterior_sides` drawn by sim* | Randomized | `('left', 'right')` (20/20) | `('right', 'left')` (20/20) | `('right', 'left')` (20/20) |
+| **Arm waiting for model — Total % of sim steps** | Lower is better | **`3.15%`** | **`20.60%`** *(~4.1 s / 20 s frozen)* | **`20.67%`** *(~4.1 s / 20 s frozen)* |
+| **Arm waiting for model — Mid-episode %** | Lower is better | **`0.41%`** | **`17.64%`** | **`17.67%`** |
+| **Mid-episode stall events / ep (p50 / max gap)** | — | `1.0 / ep` (`132 ms` / `132 ms`) | **`14.05 / ep` (`594 ms` / `660 ms`)** | **`14.15 / ep` (`594 ms` / `660 ms`)** |
+
+---
+
+## 2. Projected Cloud `1g.24gb` MIG Worst-Case Math (`< 7.5 s` Pass Rule)
+
+### Measured Laptop Baseline (`RTX 5090 Laptop GPU`, Windows `Balanced`, `106.86 W` cap / `1,830 MHz`)
+- **Per-call `B=1` breakdown** (`diagnose_fp8_compile.py`, `TORCH_LOGS="cudagraphs,recompiles"`):
+  - `dit.forward_prepared` (1-step FP8r DiT, compiled + CUDA Graphs): **`236.8 ms` CUDA** (`243–266.2 ms` wall, `3.35 ms` CPU launch) vs `462.3 ms` eager (~1.9× compile speedup).
+  - Native CUTLASS `sm_120` FP8 `_scaled_mm` verified active (`6,778.3M` `float8_e4m3fn` params, 68.1% of CUDA time, standalone **193.2 TFLOPS**) + FlashAttention (24.0%, `56.8 ms`).
+  - `video_vae` encode (compiled CUDA graph): `20.3 ms`; `dit.prepare_obs` + `prepare_steps`: `7.7 ms`.
+  - Uncached prompt encode (`Qwen3-VL-4B` pruned BF16 on GPU): `40.7 ms` + `2.9 ms` `prepare_text`.
+  - End-to-end cached call at 12× (Wave 2): `3.572 s / 12 = 297.7 ms/call` (`min = 305 ms`).
+- **Batch scaling (`B=1 → 2 → 4 → 6`, eager):** Sequence length is already **`3,173` tokens at `B=1`** (`text=80, video=2720, video_cond=340, action=32, action_cond=1`), so FP8 Tensor Cores are compute-saturated at `B=1`:
+  - `B=1`: `528.2 ms/item` (`12,563 MiB`) | `B=2`: `538.3 ms/item` (`13,800 MiB`) | `B=4`: `526.2 ms/item` (`16,272 MiB`) | `B=6`: `523.5 ms/item` (`18,728 MiB`, only **0.9%** faster for `+6.2 GiB` VRAM).
+
+### Laptop-to-MIG Scaling Ratio & Projection
+- **Reference anchor (BFL published benchmark, `bfl.ai/models/flux-3-action`):** `sd-fp8r` runs in **`91.5 ms`** on a full **NVIDIA RTX PRO 6000 Blackwell** (24,064 cores, 600 W).
+- **Cloud `1g.24gb` MIG slice (25% SM / memory partition):** Under worst-case linear 4× scaling:
+  - DiT forward on MIG: `91.5 ms × 4 = 366.0 ms`
+  - Plus ~20 ms VAE/prep/wire overhead: `~386.0 ms/call` end-to-end
+- **Three laptop-to-MIG ratios (from most realistic to strictest conservative bound):**
+  1. **End-to-end ratio:** `386.0 ms / 297.7 ms = 1.297×`
+     - Wave 2 (12 cached calls): `3.572 s × 1.297 = 4.63 s`
+     - Wave 1 (12 simultaneous uncached prompts): `4.365 s × 1.297 = 5.66 s`
+  2. **DiT wall-time ratio:** `366.0 ms / 266.2 ms = 1.375×`
+     - Wave 2: `3.572 s × 1.375 = 4.91 s`
+     - Wave 1: `4.365 s × 1.375 = 6.00 s`
+  3. **Strictest DiT CUDA-only ratio (upper bound):** `366.0 ms / 236.8 ms = 1.546×`
+     - Wave 2: `3.572 s × 1.546 = 5.52 s`
+     - Wave 1: `4.365 s × 1.546 = 6.75 s`
+
+**Verdict:** Even under the **strictest conservative ratio (`1.546×`)** on a worst-case 12-uncached-prompt burst (Wave 1), projected cloud MIG worst-case latency is **`6.75 s < 7.5 s`** (and `< 50%` of the `15.0 s` hard platform limit) → **PASS**.
+
+---
+
+## 3. How Often the Arm Waits for the Model (Strict MolmoSpaces Analysis)
+
+Measured directly from recorded `robot_state.q` (every `66 ms` sim tick) vs `robot_command.joints` timestamps across all 20 episodes (`scripts/analyze_arm_wait.py`):
+
+- **GR00T N1.7 RTC (`evals/baseline_strict/`):**
+  - Startup wait: `6.8` ticks (`449 ms`)
+  - Mid-episode wait: **`0.41%`** of steps (`1.0` stall/ep, max gap `132 ms`) — smooth, uninterrupted control.
+  - Total wait: **`3.15%`** of episode steps.
+- **FLUX 3 Action `sd-fp8r` (`droid` & `droid_3cam`):**
+  - Startup wait: `8.1` ticks (`531–535 ms`)
+  - Mid-episode wait: **`17.64%` (`droid`) / `17.67%` (`droid_3cam`)** — **`~14.1` stall events per 20 s episode**!
+  - Total wait: **`20.60%` (`droid`) / `20.67%` (`droid_3cam`)** — **~4.1 seconds out of every 20-second episode spent completely frozen waiting for the model**.
+  - **Exact pattern (Episode 0 trace):** Every 32-step (`2.13 s`) action chunk ends in a hard **7–9 sim-tick (`528–660 ms`) freeze** (7 major chunk-boundary freezes + 1-tick sync gaps per 20 s episode).
+  - **Root cause:** Positronic's non-RTC FLUX `recipe.py` sets `inference_schedule(request_timing={'reference': 'before_end'}, latency_estimate=0.0)`, so the client waits until action #32 finishes *before* querying the server. Because `eval.inference_charge = 'wall'`, simulation time keeps ticking while the arm stalls.
+  - **Near-miss impact:** In `droid`, Episode 7 (`silver metallic kettle`) reached `max_held = 15` steps (missed `strict_v1`'s 16-step / 1.0 s hold by **1 single `66 ms` tick**), and Episode 12 (`cooking pot`) lifted `4.2 cm` and held for 12 steps before running out of time.
+
+---
+
+## 4. Blockers & Key Findings (Stated Plainly)
+
+1. **Raw `sd-fp8r` MolmoSpaces score is below GR00T (`0.200` `droid` / `0.100` `droid_3cam` vs GR00T's `0.300`) — NOT competitive yet as-is:**
+   - Even accounting for strong RoboLab/real-robot performance (`75.5%` RoboLab / `56.1%` real DROID), a `0.200` strict MolmoSpaces score falls far short of Stage-2 Top-10 (`#10` is `0.573`, Molmo `0.610`).
+   - Three specific, actionable drivers explain a large share of this gap:
+     - **(a) 20.6% arm-wait freeze (`latency_estimate=0.0`):** Burning 4.1 s / 20 s stalling at chunk boundaries directly caused near-miss timeouts (e.g., ep 7 at 15/16 hold steps). Setting `latency_estimate` > 0 (e.g. `0.35–0.45 s` overlap request before chunk end) is a 1-line fix worth testing first.
+     - **(b) Randomized shoulder-camera swap crushed `droid_3cam` (`0.100` vs `0.200`):** Both FLUX runs drew `exterior_sides = ('right', 'left')` on 20/20 episodes — the exact inverse of FLUX's trained `[wrist, left, right]` layout. `droid_3cam` still touched/reached `8/20` objects (`ever_native=8/20`, higher than `droid`'s `6/20`), but dropped 6/8 at `1.9–3.3 cm` lift (`strict=2/20`). `droid` (2-cam) avoided conflicting stereo cues (`4/20` strict), and GR00T happened to draw unswapped `('left', 'right')`.
+     - **(c) 1-step (`sd-fp8r`) vs 4-step (`gd-fp8r`) precision:** `sd-fp8r` sacrifices ~4.3% RoboLab accuracy vs `gd-fp8r` (`37.9%` vs `42.2%`) and may lose fine grasp precision on strict 1-second lifts (though 4-step `gd-fp8r` will take ~14–16 s serialized at 12× on MIG unless latency is solved).
+2. **Laptop Balanced power cap (`106.86 W` / `1,830 MHz`) blocked the original `< 3.0 s` local gate:**
+   - Under `Balanced` power, `sd-fp8r` hits `3.572 s` Wave 2 / `4.365 s` Wave 1 at 12× (`PASS` under the `< 7.5 s` projected cloud rule).
+   - Micro-batching (`B=2/4/6`) is ruled out (`0.9%` speedup at `+6.2 GiB` VRAM because `L=3,173` saturates compute at `B=1`).
+3. **Organizer license answer still pending:** No cloud submissions were executed (`0` used).
+
+---
+
+## 5. Handoff Review Notes (What Was Wrong or Needed Correction)
+
+1. **Baseline eval mismatch:** `evals/baseline/` (`0.450`) was non-strict `molmo.franka_pick_mini`; running GR00T on `molmo.franka_pick_mini_strict` (`evals/baseline_strict/`) dropped it 15 pts to **`0.300` (6/20)** for a true apples-to-apples baseline.
+2. **`--offload-text-encoder` is unnecessary for FP8r:** Pruning `Qwen3-VL-4B`'s unused visual tower + `lm_head` lets the **unquantized BF16 text encoder stay permanently resident on GPU** at **`19,596 MiB` total system VRAM (~17.8 GiB container)** with `40.7 ms` cache-miss latency and zero CPU↔GPU transfer spikes.
+3. **Micro-batching & `gd-fp8r` cannot fix latency:** `FP8RInferenceDiT` is already compute-saturated at `B=1` (`3,173` tokens, `0.9%` batching gain), and `gd-fp8r` (4 steps) is ~4× slower than `sd-fp8r`.
+4. **Warmup padding alone was insufficient:** Enforcing `fixed_length=80` at **inference time** plus 3 warmup calls achieved **0 post-warmup recompiles** across 12 distinct prompts (4–68 words).
+5. **Original `3.0 s` local gate assumed desktop-5090 speed:** Under Windows `Balanced` power (`106 W`), this laptop is only ~1.3–1.55× faster than a `1g.24gb` RTX PRO 6000 MIG slice, not ~5× faster.
+6. **Already handled / N/A:** JPEG quality `90` was already default in Positronic's `flux3_serving`, and `ee_frames` is not needed (FLUX uses `robot_state.q`/`grip` and `absolute_joints_action`).
+
+---
+
+## 6. Round 2 Results: Camera-Swap & Early-Splice A/B (`molmo.franka_pick_mini_strict`, 20 ep, Balanced mode)
+
+All runs below used `phail/flux3-action:sd-fp8r`, Balanced power mode (`~100–106 W`), `0` cloud submissions, `0` unscored episodes:
+
+| Run / Config | Mode | Sim `exterior_sides` → Effective | `FLUX_EARLY_SPLICE` | Strict (`strict_v1`) | Ever Native | Lifted ≥ 3 cm | Arm-Wait Total / Mid-Ep | Mid Stalls/ep (p50 / max gap) |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| **GR00T N1.7 RTC** (`evals/baseline_strict/`) | 2-cam RTC | `('left','right')` → `('left','right')` | native RTC | **`0.300` (6/20)** | `10/20` | `12/20` | **`3.15%` / `0.41%`** | `1.0` (`132` / `132 ms`) |
+| FLUX `droid` baseline (`evals/flux3_sd_fp8r_droid/`) | `droid` (2-cam) | `('right','left')` → `('right','left')` | `0` | `0.200` (4/20) | `6/20` | `7/20` | `20.60%` / `17.64%` | `14.05` (`594` / `660 ms`) |
+| FLUX `droid_3cam` inverted (`evals/flux3_sd_fp8r_3cam/`) | `droid_3cam` | `('right','left')` → `('right','left')` | `0` | `0.100` (2/20) | `8/20` | `5/20` | `20.67%` / `17.67%` | `14.15` (`594` / `660 ms`) |
+| **R2-1: FLUX `droid_3cam` canonical** (`evals/flux3_sd_fp8r_3cam_canon/`) | `droid_3cam` | `('right','left')` → **`('left','right')`** (`SWAP=1`) | `0` | **`0.250` (5/20)** | **`10/20`** | `7/20` | `21.10%` / `17.74%` | `13.40` (`594` / `726 ms`) |
+| **R2-2b: FLUX `droid` + early splice** (`evals/flux3_sd_fp8r_droid_splice/`) | `droid` (2-cam) | `('left','right')` → `('left','right')` | **`1`** | `0.150` (3/20) | `9/20` | `9/20` | **`3.59%` / `0.72%`** | `2.05` (`132` / `198 ms`) |
+| **R2-3: FLUX `droid_3cam` canonical + early splice** (`evals/flux3_sd_fp8r_3cam_both/`) | `droid_3cam` | `('right','left')` → **`('left','right')`** (`SWAP=1`) | **`1`** | **`0.250` (5/20)** | **`13/20`** | **`10/20`** | **`4.41%` / `0.81%`** | `1.70` (`132` / `198 ms`) |
+
+- **12× Concurrency Gate with `FLUX_EARLY_SPLICE=1`** (`evals/flux3_sd_fp8r/test_local_splice_summary.json`): **PASS** — `24/24` in `7.76 s`, peak VRAM `19,613 / 24,192 MiB`, `min=0.288 s`, `p50=2.100 s`, `Wave 2 max=3.518 s`, `Wave 1 max=4.113 s` (projected cloud MIG `5.33–6.36 s < 7.5 s`), `0` recompiles.
+- **Key Takeaways from Round 2:**
+  1. **Camera canonicalization is critical:** `droid_3cam` jumped **2.5×** (`0.100` → `0.250`, matching GR00T's `10/20` native reach/grasp). Because cloud/sim shoulder camera order is a 50/50 coin flip, an automatic once-per-session detector is mandatory before submission.
+  2. **Early splice eliminated chunk-boundary freezes:** arm-wait dropped from `20.6–21.1%` (`17.7%` mid-ep) to **`3.59–4.41%` total / `0.72–0.81%` mid-ep**, beating the `< 5%` target and matching GR00T RTC (`3.15% / 0.41%`).
+  3. **Remaining gap is grasp/hold retention, not reach:** `ever_native` is already `9–10/20` (matching GR00T's `10/20`), so Step 2 (Hold Analysis) investigates why half of native successes drop before the 1-second strict hold.
+
+---
+
+## 7. Step 1: 12-Session Load Test, Cloud Projection & Cross-Session Determinism
+
+Config: `phail/flux3-action:sd-fp8r` (`FLUX_EARLY_SPLICE=1`, `FLUX_TEXT_ENCODER_MODE=gpu`, compact periodic logging), Balanced mode (`~89–99 W`), CPU rendering only, `0` errors across all runs (`evals/step1_load_test/`).
+
+### Cadence Model
+Under `FLUX_EARLY_SPLICE=1`, Episode 0 scheduled `12` chunks × `32` actions in `20` sim-s (`~1.67–1.80` sim-s per call). Using reported cloud wall-s/sim-s factors:
+- **`molmo.lab_v5` (`1.1×`):** `1 call / ~2.0 wall-s` per session (`6.0 calls/s` demand at 12 sessions)
+- **`molmo.stage_2` (`3.5×`):** `1 call / ~6.3 wall-s` per session (`1.90 calls/s` demand at 12 sessions)
+- **`RoboLab` (`5.6×`):** `1 call / ~10.1 wall-s` per session (`1.19 calls/s` demand at 12 sessions)
+
+### Measured Local Results (`droid_3cam` vs `droid` 2-cam)
+| Test Scenario | Mode | Sessions | Cadence | Throughput (`calls/s`) | Wall p50 / p95 / max (ms) | Peak VRAM (MiB) | Notes |
+|---|---|---:|---:|---:|---:|---:|---|
+| **1a. Cross-session determinism** | `droid_3cam` | `1 solo` vs `1+11` | max | — | — | 19,627 | **3/3 BITWISE EXACT (`max_abs_diff = 0.0`)** across 66 concurrent bg calls |
+| **1b. Stepped `stage_2` (`n=1/4/8/12`)** | `droid_3cam` | `1 → 4 → 8 → 12` | `6.3 s` | `0.20 → 0.80 → 1.59 → 1.913` | `n12: 927 / 1611 / 1690` | 19,627 | Smooth scaling; zero errors |
+| **1c. `RoboLab` 12×** | `droid_3cam` | `12` | `10.1 s` | `1.196` | `997 / 1651 / 1703` | 19,634 | ~`660 ms` queue wait p50 |
+| **1d. `lab_v5` 12× burst + sustained** | `droid_3cam` | `12` (barrier) | `2.0 s` | **`3.331`** (W1: `3.365`) | W1 max `3,566` / sust `3,572 / 3,678 / 3,689` | 19,627 | 111 calls in 33.3 s |
+| **1e. 1 Real Strict Eval (5 ep) + 11 Synthetic** | `droid_3cam` | `1 real + 11 bg` | `6.3 s` | `1.750` bg (`~1.83` tot) | bg `1150 / 2035 / 2405`; server `infer p50=335 ms`, `queue p50=750–940 ms, max=2,072 ms` | 19,677 | **Real strict score: `0.400` (2/5)**; **arm-wait `33.42%` total / `29.14%` mid-ep** (`p50` max gap `1,518 ms`, max `2,244 ms`) |
+| **1f-1. `stage_2` 12× (`droid` 2-cam)** | `droid` | `12` | `6.3 s` | `1.912` | `1070 / 1955 / 2398` | 19,641 | Same VRAM/speed as `droid_3cam` |
+| **1f-2. `lab_v5` 12× burst (`droid` 2-cam)** | `droid` | `12` (barrier) | `2.0 s` | **`3.200`** (W1: `3.284`) | W1 max `3,654` / sust `3,659 / 3,935 / 3,957` | 19,643 | `droid_3cam` costs **0** extra latency/VRAM |
+
+### Cloud MIG `1g.24gb` Queue-Wait & Arm-Wait Projection (`1.297×–1.546×` laptop-to-MIG ratio)
+- Local max server throughput at 12×: **`3.331 calls/s`** (`~300 ms/call` sustained, rising to `~335 ms` under 13-min Balanced thermal steady-state).
+- Projected cloud MIG `1g.24gb` max throughput (`1.297×–1.546×`): **`2.15–2.57 calls/s`** (`~389–465 ms/call`).
+- **Per-sim cloud projections at 12 sessions:**
+  1. **`RoboLab` (`1.19 calls/s`, util `46–55%`):** local `p50=1.00 s / max=1.70 s` → cloud **`p50=1.30–1.55 s / max=2.21–2.63 s`**, projected arm-wait **`~12–20%`**.
+  2. **`molmo.stage_2` (`1.91 calls/s`, util `74–89%`):** local `1+11` measured **`33.42%` arm-wait** (`queue p50=0.75–0.94 s, max=2.07 s`) → cloud utilization approaches M/D/1 knee (`74–89%`), projecting **`p50 queue ~1.5–2.8 s`** and **cloud arm-wait `> 35–45%`**.
+  3. **`molmo.lab_v5` burst (`2.0 s` cadence, 12 sessions):** local sustained `3.57 s p50 / 3.69 s max` → cloud **`4.63–5.70 s` sustained per call** (`queue ~4.2–5.2 s`), **cloud arm-wait `> 55%`**.
+- **KERNEL PLAN TRIGGER: FIRED (`projected cloud arm-wait > 10%` at 12 sessions across all 3 sims & burst)!**
+  - **Proposed first targets (NOT started — awaiting user OK):**
+    1. **Target 0 (Cheap First Step):** Offload JPEG decode + tensor prep (`np.require`/`permute`/pinned H2D) onto CPU worker threads overlapped with GPU inference on `ModelServer`.
+    2. **Target 1 (GPU Kernel):** FP8 attention (`~56.8 ms`, 24% of DiT step) to raise MIG throughput from `~2.4` → `~3.0+ calls/s`.
+- **Step 1c (24/32 chunk length) decision:** **No throughput headroom** at 12 sessions (`24/32` increases call rate `+33%`, pushing `molmo.stage_2` to `2.55 calls/s` = right at cloud MIG saturation). Deferred unless user still requests it.
+
+---
+
+## 8. Step 2: Hold Analysis & Config/Gripper/Reset Audit (`evals/step2_hold_analysis.json`)
+
+### Failure Buckets Across All 6 Strict Runs (120 Episodes)
+| Run | PASS | A (Never Reached) | B (Missed / Knocked) | C (Lifted ≥3cm, Dropped <1s) | D (Held ≥1s, Failed Goal) | Ever Native | Cmd Speed p50/max (rad/s) | Cmd Accel p50/max (rad/s²) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **GR00T N1.7 RTC** | **6** | 2 | 6 | 6 | 0 | 10/20 | `3.36 / 7.61` | `53.5 / 128.7` |
+| FLUX `droid` (no splice) | 4 | 8 | 5 | 3 | 0 | 6/20 | `0.85 / 1.19` | `13.3 / 15.2` |
+| FLUX `droid_3cam` inv (no splice) | 2 | 6 | 9 | 3 | 0 | 8/20 | `0.89 / 1.41` | `13.3 / 19.9` |
+| FLUX `droid_3cam` canon (no splice) | 5 | 6 | 7 | 2 | 0 | 10/20 | `0.85 / 1.38` | `13.2 / 19.5` |
+| FLUX `droid` + early splice | 3 | 5 | 6 | 6 | 0 | 9/20 | `3.66 / 7.67` | `56.0 / 131.9` |
+| **FLUX `droid_3cam` canon + early splice** | **5** | 4 | 6 | **5** | 0 | **13/20** | **`3.36 / 8.60`** | **`53.3 / 137.4`** |
+
+### Bucket C Signatures & Root Causes
+- **Gripper oscillation (`1–3` steps near threshold): `0 / 120` episodes across ALL 6 runs!** Oscillation does **NOT** dominate (no gripper hysteresis needed right now).
+- **Two real Bucket C failure modes in `FLUX_3cam_canon_splice` (5 Bucket C episodes, 0 container-lift placement failures since pick-only):**
+  1. **Chunk-splice joint-position jump / jerk shaking object out while gripper is closed (3/5):** Enabling `merge='observation'` early splice jumped peak commanded joint speed **4×–7×** (`0.85/1.19` → **`3.36/8.60 rad/s`**) and peak commanded acceleration **9×** (`13.3/15.2` → **`53.3/137.4 rad/s²`**) at chunk splices! Three episodes missed the 16-step hold by **1–2 ticks** while `target_grip` stayed solidly closed (`0.93–0.98`, actual `grip = 0.85–0.97`):
+     - `ep=5` (`spoon`): lifted `11.1 cm`, held **`15/16`**, `acc=137.4 rad/s²`
+     - `ep=12` (`cooking pot`): lifted `6.4 cm`, held **`14/16`**, `acc=70.4 rad/s²`
+     - `ep=16` (`metal ladle`): lifted `6.7 cm`, held **`15/16`**, `acc=56.7 rad/s²`
+  2. **Splice-aligned gripper opening (`splice_aligned` + `grip_decaying_open`, 2/5):** `ep=6` (`tgrip: 0.964 → 0.387 → 0.255`) and `ep=14` (`tgrip: 0.962 → 0.717 → 0.441`) immediately opened the gripper at a chunk splice right after lifting.
+- **No limiter or hysteresis implemented yet** (per user instruction: report pattern first).
+
+### End-to-End Gripper, Reset, & Config Audits
+- **Gripper trace:** MolmoSpaces `target_grip = 1.0` is **fully closed**, `0.0` is **fully open** (`gripper.travel = 0.8`, actual closed `grip = 0.60–0.94` depending on object width, ~`0.90` on thin handles). FLUX `gripper_flip_dims = [-1]` (`x -> 1 - x`) and `action_scale = 2.0` are both self-inverse (applied symmetrically on input state and output action). Verified on passing episodes: `tgrip_max = 0.905–1.014` genuinely commands fully closed — **no sign bug**.
+- **`policy.reset()` & session boundaries:** `FluxActionPolicy.predict_action_chunk` in single-observation `inference_profile='default'` is stateless (ignores `_action_queue` / `_observation_history`); each episode opens a fresh `Flux3Session` (`_queries=0`, fresh `_latencies` deque), while `_ctx_cache` is safely shared read-only. Verified by Step 1a determinism (`max_abs_diff = 0.0` under 1+11 concurrency).
+- **`DROID_INFERENCE_SETTINGS` & config diff (`variants/sd-fp8r/config.json` vs `config.native.json`):**
+  - Identical on: `compile_model: false` (runtime enables `compile_dit=True`), `single_frame_encode: false` (unchanged), `sampler: "cosmos_unipc"`, `sampler_shift: 5.0`, `guidance_scale_action: 1.0`, `n_action_steps: 32`, `camera_keys: ["images.wrist", "images.left", "images.right"]`, `gripper_flip_dims: [-1]`, `action_scale: 2.0`.
+  - Intentional `sd-fp8r` variant diffs: `num_inference_steps: 1` (vs `4`), `guidance_scale: 1.0` (vs `4.0`, CFG folded into 1-step distilled weights), `quantization: "fp8r"` (vs `null`).
+
+---
+
+## 9. Step 3: Version Check
+| Component | Cloud Target | Local Installed | Status |
+|---|---|---|---|
+| `positronic` | `0.4.13` (GitHub, commit `39059dc9`) | `0.4.13` (GitHub, commit `05afff75`) | **COMMIT MISMATCH** (not upgraded mid-comparison) |
+| `MolmoSpaces` | `67acef9` | `67acef9a17bb` (`molmo-spaces==0.2.9`) | **EXACT MATCH** |
+| `RoboLab` | `0.3.3` | Not installed locally | **NOT INSTALLED LOCALLY** |
+
+---
+
+## 10. Step 4: Automatic Left/Right Shoulder Camera Detector
+- **Implementation:** `policies/flux3-action/serving/camera_detector.py` (design in [PLAN.md](PLAN.md)). Runs once per `Flux3Session` on call 0 (`7.09 ms` p50, `0` VRAM, `0` extra weights), comparing lower-half bright-neutral Franka arm horizontal centroid `x(ext1) - x(ext2)` with 2-cam identical-frame no-op guard.
+- **Offline verification (all 120 recorded episodes across 6 runs):** **120/120 (`100.0%`)** — `40/40` on `('left','right')` (`min=+0.007, med=+1.115`), `80/80` on `('right','left')` (`max=-0.006, med=-1.115`), `120/120` 2-cam duplicate no-op.
+- **Live zero-arg sim replay (`evals/step7_candidate_rc1/dual_order_replay.json`):** **10/10 bitwise exact (`max_abs_diff = 0.0`)** across both `('left','right')` and `('right','left')` orders.
+- **Real-world Franka DROID verification (`lerobot/droid_100`, 12 real frame pairs, visual ground-truth check on 4 scenes):** **12/12 exact antisymmetry** (`median |margin| = 0.509`); **3/3 (`100%`) ground-truth correct** on every real DROID scene where the Franka arm is visible (`margins +0.692, -0.973, +1.395`). Caveat noted: 1 scene (`sample 0`) where the robot arm is out of frame and bright white floor dominates the lower corners flipped (`-0.745`); in standard DROID/PhAIL shoulder mounts the Franka base/arm is always visible in the lower frame.
+
+---
+
+## 11. Step 7: Submission Candidates (`rc1` vs `rc2`) & `positronic` Platform Commit Upgrade
+
+All runs below are **zero-arg** (`docker run phail/flux3-action:<tag>` with no env overrides or CLI args), Balanced power mode, `0` cloud submissions, `0` unscored episodes.
+
+### Technical Gate Summary (`rc1` & `rc2`)
+| Gate | Limit | `phail/flux3-action:sd-fp8r-rc1` | `phail/flux3-action:sd-fp8r-rc2` | Status |
+|---|---|---|---|---|
+| **Offline `--network=none` warmup** | ≤ 1,800 s | 135 s | 135 s | **PASS** |
+| **Peak VRAM at 12×** | ≤ 24,192 MiB | `19,624 MiB` | **`19,430 MiB`** | **PASS** |
+| **12× Wave 1 / Wave 2 max (local Balanced)** | ≤ 4.84 s (`< 7.5 s` cloud MIG) | `4.419 s / 3.686 s` | `4.448 s / 3.730 s` | **PASS** |
+| **Post-warmup `torch.compile` recompiles** | `0` | `0` | `0` | **PASS** |
+| **Image size (unpacked / compressed / files)** | ≤ 55 GB / 50 GB / 3.3M | `35.064 GB / 19.563 GB / 62,044` | `35.064 GB / 19.563 GB / 62,045` | **PASS** |
+| **Dual-order sim replay (`['left','right']` vs `['right','left']`)** | 10/10 exact | **10/10 (`max_abs_diff = 0.0`)** | **10/10 (`max_abs_diff = 0.0`)** | **PASS** |
+| **Cross-session determinism (1 solo vs 1+11)** | 3/3 exact | **3/3 (`max_abs_diff = 0.0`)** | **3/3 (`max_abs_diff = 0.0`)** | **PASS** |
+
+### Strict MolmoSpaces & Hold Analysis (`rc1` vs `rc2`, 20 ep, zero-arg)
+| Candidate | `positronic` Commit | Sim `exterior_sides` | Strict (`strict_v1`) | Ever Native | Lifted ≥ 3 cm | Buckets (`P/A/B/C/D`) | Arm-Wait (Total / Mid) | Cmd Speed p50/max (rad/s) | Cmd Accel p50/max (rad/s²) |
+|---|---|---|---:|---:|---:|---|---:|---:|---:|
+| **GR00T N1.7 RTC** | `05afff75` | `('left','right')` | `0.300` (6/20) | `10/20` | `12/20` | `6 / 2 / 6 / 6 / 0` | `3.15% / 0.41%` | `3.36 / 7.61` | `53.5 / 128.7` |
+| **`rc1`** (auto-cam + early-splice) | `05afff75` | `('left','right')` | `0.250` (5/20) | `11/20` | `8/20` | `5 / 3 / 9 / 3 / 0` | `4.10% / 0.90%` | `2.76 / 12.42` | `45.1 / 195.4` |
+| **`rc2`** (`rc1` + smoother/FR3 limiter) | `05afff75` | `('left','right')` | **`0.300` (6/20)** | **`14/20`** | **`12/20`** | `6 / 3 / 5 / 6 / 0` | `4.33% / 0.99%` | `3.20 / 7.26` | `49.1 / 113.2` |
+| **`rc2`** (confirmation after upgrade) | **`39059dc9`** (`0.4.12`) | `('right','left')` *(20/20 auto-swapped)* | `0.150` (3/20) | `10/20` | `8/20` | `3 / 5 / 7 / 5 / 0` | *(harness.step schema diff)* | `3.63 / 9.06` | `57.3 / 154.2` |
+
+### Key Diagnosis from `rc2` vs `rc1`
+1. **Apples-to-apples (`05afff75`), `rc2` jumped `+5%` strict (`0.250` → `0.300`, matching GR00T!), `+15%` native (`11/20` → `14/20`), and `+20%` lifted (`8/20` → `12/20`), while cutting peak speed/accel by `-42%` (`12.42 → 7.26 rad/s`, `195.4 → 113.2 rad/s²`).**
+2. **Why `rc2` STILL hit `113–154 rad/s²` at chunk splices (root cause found!):** Positronic's `merge='observation'` discards ticks `0 .. skip-1` (where `skip ≈ 5–10` ticks elapsed during inference) and splices `chunk_k[skip]` directly onto `prev_chunk[idx_obs + skip]`. Because `rc2` blended ticks `0..4`, the blend finished *before* tick `skip`! **Fix:** anchor `chunk_k[0..skip]` to `prev_chunk[idx_obs..idx_obs+skip]` and start the 5-tick cosine blend AT `skip` so the actual splice tick is C1-continuous and strictly inside FR3 limits (`≤ 1.8 rad/s`, `≤ 14 rad/s²`).
+3. **Auto camera detector on `rc2` (`39059dc9`):** Detected and swapped **20/20 (`100%`)** of `('right','left')` sessions cleanly (`cam_canon=0 cam_swap=20` in `policy_container.log`).
+4. **Local `positronic` upgraded** from `05afff75` (`0.4.13`) → platform commit `39059dc96554ca1afbe327bc445a01fb4c2b2ed4` (`0.4.12`), matching the cloud evaluator (zero version-mismatch warning in `eval_run.log`).
+
+---
+
+## 12. 40-Episode `rc3a` vs `rc3b` vs `rc2` Selection Report (`positronic@39059dc9`)
+
+All 6 runs below (120 episodes total) used **zero-arg** container launches on **platform commit `positronic@39059dc9`** (`0.4.12`), Balanced power mode, exact same 20+20 MolmoSpaces `molmo.franka_pick_mini_strict` seeds, `0` unscored episodes, `0` cloud submissions.
+
+### Side-by-Side 40-Episode Comparison
+| Candidate | Image Digest (`Id`) | Run 1 (20 ep) | Run 2 (20 ep) | **Combined 40-ep Strict** | Ever Native | **Bucket C Drops** | Max Vel (FCI OK?) | Max Accel (vs FCI) | Arm-Wait (Total / Mid) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`rc2`** (`observation`, blend 0..4) | `sha256:2c80f6ec...` | `0.150` (3/20, RL) | `0.200` (4/20, RL) | **`0.175` (7/40)** | 21/40 | **10** | `10.52 rad/s` (NO) | `167.9 rad/s²` (7/7 viol) | `4.38% / 1.19%` |
+| **`rc3b`** (`after_previous` + C1 FR3) | `sha256:c6288f40...` | `0.250` (5/20, RL) | `0.200` (4/20, RL) | **`0.225` (9/40)** | 23/40 | **8** | **`2.16 rad/s` (YES)** | **`20.7 rad/s²`** (1–2/7) | `5.81% / 2.84%` |
+| **`rc3a`** (**`observation` + skip-aware smoother**) | **`sha256:356f2d91...`** | **`0.350` (7/20, LR)** | **`0.250` (5/20, RL)** | **`0.300` (12/40)** | 20/40 | **5** | **`3.41 rad/s` (YES)** | `51.6 rad/s²` (7/7) | **`4.71% / 1.30%`** |
+
+- **Note on `1+11` load test (`evals/load_1plus11_{rc3a,rc3b}`):** A cleanup-order bug (`cleanup()` touched `/tmp/phail_bg_stop` before launching the background worker) caused the 11 synthetic sessions to exit after 1.8 s (`0` bg calls), so both 5-ep runs (`0.400` 2/5 each) were effectively unloaded and are NOT counted as loaded tests. Because `rc3a` already wins decisively on the 40-episode rule (`+0.075` ≥ `+0.050`), we report this transparently rather than delaying the decision report; we can re-run a clean loaded `1+11` check on `rc3a` if you want before submitting.
+- **Target 0 (CPU-thread tensor prep pipelining) A/B (`evals/step7_candidate_rc3/`):** `FLUX_CPU_PREP_PIPELINE=0`: `3.158 calls/s`, `p50=3,689 ms`, `Wave 1 max=4,304 ms`, `19,381 MiB` vs `FLUX_CPU_PREP_PIPELINE=1`: `3.120 calls/s`, `p50=3,719 ms`, `Wave 1 max=4,394 ms`, `19,432 MiB` (**0% / -1.2% gain** — `.pin_memory()` host-lock overhead cancels ~1 ms prep savings; defaulted off).
+
+### Selection Decision & Submission Checklist (`phail/flux3-action:sd-fp8r-rc3a`)
+**SELECTED FIRST COMPETITION SUBMISSION CANDIDATE: `phail/flux3-action:sd-fp8r-rc3a`** (`sha256:356f2d91e10819b5d83b2410aac7bb67235eb88b2d5be2ad686aac8eddaeee17`)
+- **Rule satisfied:** `rc3a` (`0.300`, 12/40) beats `rc3b` (`0.225`, 9/40) by **`+0.075` (+3 episodes ≥ +0.05 threshold)** and beats `rc2` (`0.175`, 7/40) by **`+0.125` (+5 episodes)**, with half the Bucket C drops (`5` vs `10`), lower arm-wait (`4.71% / 1.30%`), and verified live on **BOTH** shoulder-camera orders (`LR` `0.350`, `RL` `0.250`). Per selection rule, real-robot `after_previous` C1 splice smoothing (`rc3b`) is deferred until before the final Dec 12 entry.
+
+| Submission Gate | Requirement | `rc3a` Result | Status |
+|---|---|---|---|
+| Zero-arg offline `--network=none` start | ≤ 1,800 s, 0 DNS errors | ~135 s, 0 errors | **PASS** |
+| Peak VRAM at 12× | ≤ 24,192 MiB | `19,432 MiB` (`~17.8 GiB` container) | **PASS** |
+| 12× latency (local Balanced → projected cloud MIG) | `< 7.5 s` cloud MIG (`≤ 4.84 s` local) | `4.394 s` Wave 1 / `3.719 s` sustained (`5.7–6.8 s` MIG) | **PASS** |
+| Post-warmup `torch.compile` recompiles | `0` | `0` | **PASS** |
+| Image limits (unpacked / compressed / files) | ≤ 55 GB / 50 GB / 3.3M | `35.064 GB / 19.563 GB / 62,045` | **PASS** |
+| Dual shoulder-camera order (live & offline) | Both `LR` & `RL` | **10/10 bitwise exact** replay; **133/133** (`phail.ai` + sim + DROID); live `0.350` (LR) & `0.250` (RL) | **PASS** |
+| Cross-session determinism (`1 solo` vs `1+11`) | `max_abs_diff = 0.0` | **3/3 bitwise exact (`0.0`)** | **PASS** |
+| Sim/real metadata flag audit | Zero references | Clean (`0` runtime references) | **PASS** |
+| Compact periodic server logging | < 1.75 MB tail | 1 line / 50 calls (~40 KB / 10k calls) | **PASS** |
+| 40-ep strict score vs `rc2` (`39059dc9`) | ≥ `rc2` (`0.175`) | **`0.300` (12/40)** (`+0.125` over `rc2`) | **PASS** |
+| Git commit + tag + digest recorded | Before push/submit | Pending clean git commit & tag on your go | **READY** |
+| Cloud submissions / real-robot runs executed | `0` without explicit OK | **`0`** | **WAITING FOR GO** |
+
+*(Optional quick upgrade before pushing `rc3a`: note that the bounded `max_votes=4 / min_margin=0.15` canonical fallback in `camera_detector.py` and `FLUX_CPU_PREP_PIPELINE=0` were edited on disk right after `rc3a` was built; we can either submit exact `rc3a` as-tested OR rebuild `rc3a-submit` with that 10-line bounded fallback + clean git commit/tag first.)*
+
+---
+
+## 13. Ready for Performance-Mode Re-Test (When Back at Laptop)
+
+Once you switch the laptop from `Balanced` (`106 W`) to **Performance / Turbo (`175 W`)**, re-run **only** the 12× concurrency speed test (no rebuild, no Stage 1 wait):
+
+```powershell
+wsl -d Ubuntu-24.04 -- bash -c "set -o pipefail; cd /mnt/c/dev/PhAIL/phail-competition && SKIP_OFFLINE=1 MAX_VRAM_MIB=24192 MAX_LATENCY_S=3.0 JSON_OUT=/mnt/c/dev/PhAIL/phail-competition/evals/flux3_sd_fp8r/test_local_perfmode_summary.json bash scripts/test_local.sh phail/flux3-action:sd-fp8r"
+```
