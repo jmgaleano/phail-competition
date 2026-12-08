@@ -79,10 +79,12 @@ class ShoulderCameraVoter:
         max_votes: int = DEFAULT_MAX_VOTES,
         min_margin: float = DEFAULT_MIN_MARGIN,
         visibility_recheck_ratio: float = 1.5,
+        bounded_fallback: bool = False,
     ) -> None:
         self.max_votes = max(1, int(max_votes))
         self.min_margin = float(min_margin)
         self.visibility_recheck_ratio = float(visibility_recheck_ratio)
+        self.bounded_fallback = bool(bounded_fallback)
         self._locked: bool = False
         self._is_duplicate_2cam: bool = False
         self._swapped: bool = False
@@ -140,17 +142,23 @@ class ShoulderCameraVoter:
         avg_m = self.avg_margin
 
         is_low_conf = abs(avg_m) < self.min_margin
-        if is_low_conf:
-            # While uncertain, prefer safe canonical stream-name order (do not flip blindly)
-            self._swapped = False
-            self.low_confidence_flagged = True
-        else:
-            self._swapped = avg_m < 0.0
-
-        # Hard-lock at max_votes so order NEVER flips mid-episode
-        if self._votes >= self.max_votes:
-            self._locked = True
+        if self.bounded_fallback:
             if is_low_conf:
                 self._swapped = False
-                self.fallback_triggered = True
+                self.low_confidence_flagged = True
+            else:
+                self._swapped = avg_m < 0.0
+            if self._votes >= self.max_votes:
+                self._locked = True
+                if is_low_conf:
+                    self._swapped = False
+                    self.fallback_triggered = True
+        else:
+            # rc3a behavior: keep sampling if low confidence, lock once confident after max_votes
+            self._swapped = avg_m < 0.0
+            if self._votes >= self.max_votes:
+                if not is_low_conf:
+                    self._locked = True
+                else:
+                    self.low_confidence_flagged = True
         return self._swapped, avg_m, is_low_conf

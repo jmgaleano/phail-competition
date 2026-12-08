@@ -25,9 +25,10 @@ def droid_cameras(*, three_cameras: bool = False, swap_shoulders: bool = False) 
     }
 
 
-def inference(image_mappings: dict[str, str], *, rtc: bool = False) -> dict:
-    action_args = {'commands_path': [keys.RTC.ACTION_PREFIX, keys.RTC.PREFIX_ACTIONS]} if rtc else {}
-    context = [component('select_observation_fields', mapping={keys.CALL_TIMINGS: keys.CALL_TIMINGS})] if rtc else []
+def inference(image_mappings: dict[str, str], *, rtc: bool = False, include_plan_prefix: bool = False) -> dict:
+    want_prefix = rtc or include_plan_prefix
+    action_args = {'commands_path': [keys.RTC.ACTION_PREFIX, keys.RTC.PREFIX_ACTIONS]} if want_prefix else {}
+    context = [component('select_observation_fields', mapping={keys.CALL_TIMINGS: keys.CALL_TIMINGS})] if want_prefix else []
     encoded = parallel(
         component(
             'state_observation', state={keys.JOINT_POSITION: {keys.JOINTS: 7}, keys.GRIPPER_POSITION: {keys.GRIP: 1}}
@@ -48,7 +49,7 @@ def inference(image_mappings: dict[str, str], *, rtc: bool = False) -> dict:
         ),
         *context,
     )
-    if not rtc:
+    if not want_prefix:
         return sequence(encoded, component('split_action_chunk'))
     return sequence(
         encoded,
@@ -76,8 +77,9 @@ def client_stack(
     rtc: dict[str, float] | None,
     early_splice: bool = False,
     early_splice_max_sec: float = 1.2,
+    plan_prefix_for_smoother: bool = False,
 ) -> dict:
-    player = {'replan_on_error': True}
+    player: dict = {'replan_on_error': True}
     request = {'reference': 'before_end'}
     merge = {'start': 'after_previous', 'horizon_sec': horizon_sec}
     latency_estimate: float | dict = 0.0
@@ -86,17 +88,18 @@ def client_stack(
         request = {'reference': 'after_start', 'seconds': rtc[keys.RTC.CALL_AFTER_SEC]}
         merge = {'start': 'observation'}
     elif early_splice:
-        # Non-RTC early request + seamless after_previous append: requests the next chunk
-        # before the current one ends using recent max latency (eliminating chunk-boundary
-        # arm-wait stalls) and appends directly after prev_chunk[-1] so SpliceSmoother can
-        # guarantee C1 continuity and strict FR3 velocity/acceleration limits at every splice.
+        # rc4: merge='observation' (zero after_previous delay) + optional plan_key prefix
+        # so SpliceSmoother knows the exact executing client trajectory and client-measured
+        # call timings without native RTC.
+        if plan_prefix_for_smoother:
+            player = {'replan_on_error': True, 'plan_key': keys.PLAN}
         request = {'reference': 'before_end'}
-        merge = {'start': 'after_previous', 'horizon_sec': horizon_sec}
+        merge = {'start': 'observation', 'horizon_sec': horizon_sec}
         latency_estimate = {'statistic': 'max', 'last': 5, 'max_sec': float(early_splice_max_sec)}
     parts = [
         component('trajectory_player', **player),
         component('inference_schedule', fps=fps, request_timing=request, merge=merge, latency_estimate=latency_estimate),
-        inference(image_mappings, rtc=rtc is not None),
+        inference(image_mappings, rtc=rtc is not None, include_plan_prefix=plan_prefix_for_smoother and early_splice),
         component('metadata', values={keys.ACTION_FPS: fps}),
     ]
     if compress_images:

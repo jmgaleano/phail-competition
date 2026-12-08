@@ -1,18 +1,23 @@
 """Per-session chunk-splice smoother, conservative Franka FR3 joint limiter, and gripper splice guard.
 
-With Positronic `request_timing={'reference': 'before_end'}` + `merge={'start': 'after_previous'}`,
-every new chunk `k` is appended directly 1 tick after `prev_chunk[-1]`. Anchoring `(q_anchor, v_anchor)`
-to `prev_chunk[-1]` and `prev_chunk[-1] - prev_chunk[-2]` guarantees C1 continuity at every chunk
-boundary and strictly enforces conservative Franka Research 3 (FR3) velocity and acceleration limits
-on every single tick of the entire episode:
-
-Official FR3 FCI limits:
-  - Velocity (rad/s):       [2.618, 2.618, 2.618, 2.618, 5.250, 4.169, 5.250]
-  - Acceleration (rad/s^2): [15.0,  7.5,  10.0,  12.5,  15.0,  20.0,  20.0]
-
-Conservative serving limits (~65-70% of FR3 FCI ceiling, using dt_min=0.066s for safety):
-  - Velocity (rad/s):       [1.80,  1.80,  1.80,  1.80,  3.00,  2.80,  3.00]
-  - Acceleration (rad/s^2): [10.0,  5.5,   7.5,   9.0,  11.0,  14.0,  14.0]
+rc4 design (merge='observation', zero after_previous delay):
+  Uses the client's exact executing trajectory prefix (`remaining_actions` starting at `t_obs`,
+  provided by Positronic `trajectory_player(plan_key=keys.PLAN)`) and client-measured
+  `call_timings` (`skip_ticks`) so there is ZERO `argmin` impedance-lag error:
+  1. Across ticks `0 .. skip_ticks` (the exact window executed while inference is in flight),
+     tracks the exact remaining client waypoints `rem_q[i]` (with linear velocity continuation
+     if `rem_q` ends early).
+  2. Starting at `skip_ticks`, cosine-blends smoothly into the newly predicted chunk over
+     `blend_steps` (default 5) ticks.
+  3. Enforces conservative Franka Research 3 (FR3) per-tick joint velocity and acceleration
+     limits across all 32 ticks using `dt_safe = 0.066 s`:
+       Official FR3 FCI limits:
+         - Velocity (rad/s):       [2.618, 2.618, 2.618, 2.618, 5.250, 4.169, 5.250]
+         - Acceleration (rad/s^2): [15.0,  7.5,  10.0,  12.5,  15.0,  20.0,  20.0]
+       Conservative serving limits (~65-70% of FR3 FCI ceiling):
+         - Velocity (rad/s):       [1.80,  1.80,  1.80,  1.80,  3.00,  2.80,  3.00]
+         - Acceleration (rad/s^2): [10.0,  5.5,   7.5,   9.0,  11.0,  14.0,  14.0]
+  4. Gripper channel stays unclamped, guarded against <2-step spurious open dips at splices.
 """
 
 from __future__ import annotations
@@ -38,7 +43,6 @@ class SpliceSmoother:
         max_acc: np.ndarray = FR3_MAX_ACC,
     ) -> None:
         self.fps = float(fps)
-        # Use slightly tighter dt_safe (0.066 s vs 0.06667 s) so 66.0 ms sim ticks never overshoot limits.
         self.dt = min(1.0 / self.fps, 0.066)
         self.blend_steps = max(0, int(blend_steps))
         self.gripper_open_confirm_steps = max(1, int(gripper_open_confirm_steps))
@@ -54,9 +58,9 @@ class SpliceSmoother:
         grip_obs: float,
         *,
         skip_ticks: int = 0,
+        remaining_actions: np.ndarray | None = None,
     ) -> np.ndarray:
-        """Blend a newly predicted (N, 8) chunk seamlessly from prev_chunk[-1] and enforce FR3 limits."""
-        del skip_ticks  # Unused under exact after_previous chaining
+        """Blend a newly predicted (N, 8) chunk seamlessly at `skip_ticks` and enforce FR3 limits."""
         chunk = np.asarray(raw_chunk, dtype=np.float64).copy()
         n_steps, dim = chunk.shape
         if n_steps == 0 or dim != 8:
@@ -64,23 +68,66 @@ class SpliceSmoother:
 
         q_obs64 = np.asarray(q_obs, dtype=np.float64).reshape(7)
         q_target = chunk[:, :7].copy()
+        skip = max(0, min(int(skip_ticks), max(0, n_steps - self.blend_steps - 2)))
 
-        if self._prev_chunk is None:
+        # Prefer exact client-provided executing prefix (`remaining_actions` starting at t_obs)
+        rem = None
+        if remaining_actions is not None and len(remaining_actions) >= 1:
+            rem = np.asarray(remaining_actions, dtype=np.float64)
+            if rem.ndim != 2 or rem.shape[1] != 8:
+                rem = None
+
+        if rem is not None:
+            # rem[0] is the exact command at/around t_obs; rem[i] is the exact executing command at t_obs + i*dt!
+            rem_q = rem[:, :7]
+            q_anchor = rem_q[0].copy()
+            v_anchor = (rem_q[1] - rem_q[0]) / self.dt if len(rem_q) >= 2 else np.zeros(7, dtype=np.float64)
+            v_anchor = np.clip(v_anchor, -self.max_vel, self.max_vel)
+
+            def _rem_at(idx: int) -> np.ndarray:
+                if idx < len(rem_q):
+                    return rem_q[idx]
+                return rem_q[-1]
+
+            # Hold exact executing trajectory across ticks 0..skip.
+            # If skip >= len(rem_q), the old chunk already ran out while inference was in flight,
+            # so the robot is sitting at rem_q[-1] (v=0) during the starvation gap; hold rem_q[-1]
+            # up to `skip` and ramp from v=0 starting AT `skip` so merge='observation' never skips
+            # ramp ticks and observed finite-difference accel stays <= FR3_MAX_ACC on actual client dt.
+            splice_start = skip
+            for i in range(splice_start):
+                q_target[i] = _rem_at(i + 1)
+
+            k_blend = min(self.blend_steps, n_steps - splice_start)
+            for j in range(k_blend):
+                i = splice_start + j
+                alpha = 0.5 * (1.0 - math.cos(math.pi * (j + 1) / (k_blend + 1)))
+                q_target[i] = (1.0 - alpha) * _rem_at(i + 1) + alpha * q_target[i]
+
+            prev_grip_at_splice = float(rem[min(splice_start, len(rem) - 1), 7])
+        elif self._prev_chunk is not None:
+            # Fallback when direct WebSocket client does not send plan prefix (e.g. load_test / replay)
+            prev_q = self._prev_chunk[:, :7]
+            dists = np.linalg.norm(prev_q - q_obs64[None, :], axis=1)
+            idx_obs = int(np.argmin(dists))
+            q_anchor = prev_q[idx_obs].copy()
+            v_anchor = (prev_q[idx_obs] - prev_q[idx_obs - 1]) / self.dt if idx_obs > 0 else np.zeros(7, dtype=np.float64)
+            v_anchor = np.clip(v_anchor, -self.max_vel, self.max_vel)
+            splice_start = min(skip, max(0, len(prev_q) - 1 - idx_obs))
+            for i in range(splice_start):
+                q_target[i] = prev_q[min(idx_obs + i + 1, len(prev_q) - 1)]
+            k_blend = min(self.blend_steps, n_steps - splice_start)
+            for j in range(k_blend):
+                i = splice_start + j
+                alpha = 0.5 * (1.0 - math.cos(math.pi * (j + 1) / (k_blend + 1)))
+                prev_ref = prev_q[min(idx_obs + i + 1, len(prev_q) - 1)]
+                q_target[i] = (1.0 - alpha) * prev_ref + alpha * q_target[i]
+            prev_grip_at_splice = float(self._prev_chunk[min(idx_obs + splice_start, len(prev_q) - 1), 7])
+        else:
             q_anchor = q_obs64.copy()
             v_anchor = np.zeros(7, dtype=np.float64)
             prev_grip_at_splice = float(grip_obs)
-        else:
-            prev_q = self._prev_chunk[:, :7]
-            q_anchor = prev_q[-1].copy()
-            v_anchor = (prev_q[-1] - prev_q[-2]) / self.dt if len(prev_q) >= 2 else np.zeros(7, dtype=np.float64)
-            v_anchor = np.clip(v_anchor, -self.max_vel, self.max_vel)
-            prev_grip_at_splice = float(self._prev_chunk[-1, 7])
-
-            # Cosine blend over `blend_steps` from prev_chunk[-1] into the new chunk
-            k_blend = min(self.blend_steps, n_steps)
-            for i in range(k_blend):
-                alpha = 0.5 * (1.0 - math.cos(math.pi * (i + 1) / (k_blend + 1)))
-                q_target[i] = (1.0 - alpha) * q_anchor + alpha * q_target[i]
+            splice_start = 0
 
         # Enforce conservative FR3 per-tick joint velocity and acceleration limits across all ticks
         dt = self.dt
@@ -96,15 +143,15 @@ class SpliceSmoother:
             v_curr = v_cmd
             q_out[i] = q_curr
 
-        # Gripper channel stays unclamped, but guard against <2-step open dips at the splice
+        # Gripper channel stays unclamped, but guard against <2-step open dips around the splice
         g_out = chunk[:, 7].copy()
         thr = self.gripper_threshold
         confirm = self.gripper_open_confirm_steps
         was_closed = (float(grip_obs) >= thr) or (prev_grip_at_splice >= thr)
         if was_closed:
             hold_val = max(float(grip_obs), prev_grip_at_splice, thr + 0.05)
-            guard_end = min(n_steps, max(self.blend_steps + 2, confirm + 2))
-            for i in range(guard_end):
+            guard_end = min(n_steps, splice_start + max(self.blend_steps + 2, confirm + 2))
+            for i in range(splice_start, guard_end):
                 if g_out[i] < thr:
                     end_j = min(n_steps, i + confirm)
                     clearly_open = (end_j - i >= confirm) and bool(np.all(g_out[i:end_j] < thr))

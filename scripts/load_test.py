@@ -169,6 +169,7 @@ def run_cadence_phase(
     cadence_s: float,
     duration_s: float,
     burst_start: bool = False,
+    stagger_cap_s: float | None = None,
     stop_file: str | None = None,
 ) -> dict[str, Any]:
     """Run N concurrent sessions sending requests at `cadence_s` wall-seconds per call."""
@@ -191,8 +192,9 @@ def run_cadence_phase(
             if barrier is not None:
                 barrier.wait(timeout=60.0)
             else:
-                # Stagger initial start evenly across cadence window
-                stagger = (idx / max(num_sessions, 1)) * min(cadence_s, 2.0)
+                # Stagger initial start evenly across full cadence window (or capped window for burst worst-case)
+                win = min(cadence_s, stagger_cap_s) if stagger_cap_s is not None else cadence_s
+                stagger = (idx / max(num_sessions, 1)) * win
                 if stop_event.wait(stagger):
                     return
 
@@ -351,6 +353,7 @@ def main() -> int:
     ap.add_argument("--sessions", type=int, default=12)
     ap.add_argument("--cadence-s", type=float, default=6.3)
     ap.add_argument("--duration-s", type=float, default=25.0)
+    ap.add_argument("--stagger-cap-s", type=float, default=None)
     ap.add_argument("--stop-file", default=None)
     ap.add_argument("--json-out", default=None)
     args = ap.parse_args()
@@ -394,6 +397,7 @@ def main() -> int:
                 cadence_s=args.cadence_s,
                 duration_s=args.duration_s,
                 burst_start=False,
+                stagger_cap_s=args.stagger_cap_s,
                 stop_file=args.stop_file,
             ),
         }

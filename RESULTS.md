@@ -271,14 +271,108 @@ All 6 runs below (120 episodes total) used **zero-arg** container launches on **
 | Sim/real metadata flag audit | Zero references | Clean (`0` runtime references) | **PASS** |
 | Compact periodic server logging | < 1.75 MB tail | 1 line / 50 calls (~40 KB / 10k calls) | **PASS** |
 | 40-ep strict score vs `rc2` (`39059dc9`) | ≥ `rc2` (`0.175`) | **`0.300` (12/40)** (`+0.125` over `rc2`) | **PASS** |
-| Git commit + tag + digest recorded | Before push/submit | Pending clean git commit & tag on your go | **READY** |
-| Cloud submissions / real-robot runs executed | `0` without explicit OK | **`0`** | **WAITING FOR GO** |
-
-*(Optional quick upgrade before pushing `rc3a`: note that the bounded `max_votes=4 / min_margin=0.15` canonical fallback in `camera_detector.py` and `FLUX_CPU_PREP_PIPELINE=0` were edited on disk right after `rc3a` was built; we can either submit exact `rc3a` as-tested OR rebuild `rc3a-submit` with that 10-line bounded fallback + clean git commit/tag first.)*
+| Git commit + tag + digest recorded | Before push/submit | `153bc52` / tag `submit-rc3a-2026-12-07` / `sha256:356f2d91...` | **DONE** |
+| Ranked Stage-2 submission (`competition.sim_stage_2_v5`) | 1 probe submission (user GO) | **Submission `125606c788fbb2bf`** (`finished`, **`0.4303` unweighted / `0.4301` ep-weighted** across 210 ep, `0` errors) at `2026-12-07 14:33:00 → 16:34:26 EST`, pinned `docker.io/galeano1/flux3-action@sha256:356f2d91e10819b5d83b2410aac7bb67235eb88b2d5be2ad686aac8eddaeee17` | **FINISHED** |
 
 ---
 
-## 13. Ready for Performance-Mode Re-Test (When Back at Laptop)
+## 13. Cloud Submission #1 (`125606c788fbb2bf`, `rc3a`, `competition.sim_stage_2_v5`)
+
+- **Digest:** `docker.io/galeano1/flux3-action@sha256:356f2d91e10819b5d83b2410aac7bb67235eb88b2d5be2ad686aac8eddaeee17`
+- **Window:** `2026-12-07 19:33:29Z → 21:34:26Z` (`2h 01m`, **0 errors**, **0 timeouts**, **20,923** total calls)
+- **Replay Viewer:** `https://app.positronic.ro/v/7d/m37LoSWA82wcy-K1Ur8lfQ/` (expires `2026-12-14T20:18:47Z`)
+- **Saved Artifacts:** `evals/cloud_125606c788fbb2bf_rc3a/`
+
+| Sub-Eval | Episodes | Primary Score | Full Success Rate | Infer p50 / Max (ms) | Queue Wait p50 / Max (ms) |
+|---|---:|---:|---:|---:|---:|
+| **`robolab.stage_2`** | 50 / 50 | **`0.6865`** | `0.580` (29/50) | `305.6 / 360.5` | `5.9 / 2,708.5` |
+| **`molmo.lab_v5`** | 55 / 55 | **`0.4545`** | `0.455` (25/55) | `297.2 / 361.3` | `6.7 / 2,817.5` |
+| **`robolab.lab_v5`** | 55 / 55 | **`0.4000`** | `0.400` (22/55) | `305.4 / 356.8` | `6.1 / 2,279.2` |
+| **`molmo.stage_2`** | 50 / 50 | **`0.1800`** | `0.180` (9/50) | `306.2 / 361.3` | `2.8 / 2,817.5` |
+| **Mean (unweighted / ep-weighted)** | **210** | **`0.4303` / `0.4301`** | — | `~304 / 361.3` | `~6 / 2,817.5` |
+
+- **Cloud telemetry verification:**
+  - Cloud MIG inference speed (`p50 = 297–306 ms`, `max = 361.3 ms`) and peak concurrency queue wait (`max = 2.82 s`, well under `7.5 s` target and `15 s` hard timeout) validated our local performance model with zero OOMs and zero timeouts.
+  - Camera detector verified on RoboLab tail (`calls=4897 → 7011`, `+31` sessions: `+31` canonical, `+0` false swaps = **100% canonical on RoboLab**), while dynamically swapping the randomized MolmoSpaces sessions (`14` / `17` swapped, only `1` low-conf across 210 episodes).
+
+### 13b. `molmo.stage_2` 41-Failure Breakdown (Replays + Stage Metrics)
+Parsed all **41/50** failed episode `.rrd` replays from `https://app.positronic.ro/v/7d/m37LoSWA82wcy-K1Ur8lfQ/` (`evals/cloud_125606c788fbb2bf_rc3a/molmo_stage2_41_failures_refined.json`).
+
+- **Timeouts:** **41/41 (100%)** ran to full sim time limit (`20 s`, `30 s`, `40 s`, or `45 s`); **0** early terminations, **0** crashes/errors.
+- **Stage Funnel (all 50 episodes = 9 strict successes + 41 failures):**
+  - Reached target contact / object motion: **`39/50` (78%)** (`30/41` failures made contact; `37/41` closed gripper)
+  - Lifted (`Δz ≥ 4 cm`) or opened or hit native success: **`21/50` (42%)**
+  - Hit native task success (`task_metrics.success = 1`): **`16/50` (32%)** (`7/41` failures already hit native success!)
+  - Strict success (`strict_v1.success = 1`): **`9/50` (18%)**
+
+| Task Type | Strict Succ | Fails | **Bucket A** (No Contact) | **Bucket B** (Contact, No Lift/Open) | **Bucket C** (Lifted, Dropped/Unplaced) | **Bucket D** (Near-Miss / Strict-Hold) | Native Succ Among Fails |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`close`** | `4/4` (100%) | 0 | 0 | 0 | 0 | 0 | 0 |
+| **`pick`** | `3/18` (16.7%) | 15 | 5 | 8 | 2 | 0 | 2 |
+| **`place`** | `1/21` (4.8%) | 20 | 2 | 5 | 1 | **12** | 4 |
+| **`open`** | `0/4` (0.0%) | 4 | 2 | 1 | 0 | 1 | 1 |
+| **`relational`** (`NextTo`) | `1/3` (33.3%) | 2 | 1 | 1 | 0 | 0 | 0 |
+| **TOTAL** | **`9/50` (18.0%)** | **41** | **10 (24.4%)** | **15 (36.6%)** | **3 (7.3%)** | **13 (31.7%)** | **7 (17.1%)** |
+
+- **Root Cause of the 12 `place` Bucket D Near-Misses (60% of all `place` failures):**
+  - **4/12 tipped/knocked over the bowl** during placement (`ep=9` `tilt=2.95 rad`, `ep=14` `0.62 rad`, `ep=17` `1.96 rad`, `ep=43` `1.57 rad` with `252` steps supported by bowl).
+  - **3/12 placed into an upright bowl (`sr_steps = 70–174`, `fp = 1.00`, `tilt ≤ 0.27 rad`) but failed strict hold due to lingering robot contact or non-release:** `ep=29` (`rc=0.81`, `held_max=9/15`), `ep=38` (`rc=0.41`, `holds=102`, `held_max=12/15`), `ep=49` (`rc=1.00`, `grip_last=0.93` — never released teacup).
+- **Proposed Single Targeted Change (after `rc4` 40-ep results):**
+  - First confirm whether `rc4`'s exact `plan_key` FR3 smoother eliminates the `51.6 rad/s²` chunk-splice impulses causing receptacle tipping (`ep=9/14/17/43`) and Bucket C drops (`ep=7/26/28`).
+  - Then apply **one targeted serving change** on top of `rc4`: **disable the 2-step gripper anti-open guard whenever arm joint speed is low (`||dq||_∞ < 0.15 rad/s`, i.e., stationary/releasing at placement) and test a short post-release retract / chunk-boundary stability check**, directly targeting the `ep=29/38/49` placement-release near-misses without risking mid-lift drops.
+
+---
+
+## 14. Alternative Model Research (`FLUX-mimic-x` & `Praxis-1`, Research-Only)
+
+1. **`FLUX-mimic-x` (Mimic Robotics + Black Forest Labs, Nov 16 preview):**
+   - **Public weights:** **No** — preview/partner-controlled release only (only `black-forest-labs/flux-3-action-base` and Mimic LeRobot datasets are public on Hugging Face; no public `FLUX-mimic-x` checkpoint).
+   - **License / Size / DROID checkpoint / Stack compatibility:** Restricted commercial/partner preview terms; shares the FLUX 3 Action VAM lineage (would likely align with our FLUX 3 Action serving stack if weights were ever released), but no public DROID weights exist to deploy.
+   - **Verdict:** **NO-GO (unavailable)** — `FLUX-mimic-x` weights are not publicly released, so it cannot be packaged or verified for our Dec 12 open-source competition submission.
+
+2. **`Praxis-1` (Runway, Apache 2.0):**
+   - **Parameters & Architecture:** **27.2B total** sparse MoE video-diffusion backbone (~3B active/token) + **0.3B** action expert (24-step Cartesian chunks @ 15 Hz) + Wan2.2 VAE + Qwen3.5-2B text encoder. Public DROID checkpoint exists (`runwayml/praxis-1-droid`, plus experimental QAT `runwayml/praxis-1-droid-nvfp4`).
+   - **VRAM & Latency:**
+     - **BF16 (`praxis-1-droid`):** **54.4 GB** weights, **~62 GB peak VRAM** (requires 80 GB H100/A100; exceeds both our **24 GB MIG VRAM** limit and **55 GB unpacked image** limit). Latency is **~500–600 ms p50** on a full 80 GB H100 (`~6–7 s` serialized at 12× even on full H100, slower on MIG).
+     - **NVFP4 (`praxis-1-droid-nvfp4`):** **17.5 GB** weights, **but NVFP4 requires Blackwell (`SM100/SM120`) 5th-gen Tensor Cores**; cloud eval runs on **Hopper (`SM90`, 24 GB H100/H200 MIG)** (and local dev is Ampere `SM86`), where FP4 has no native hardware Tensor Core support and falls back to slow emulation/dequantization.
+   - **Verdict:** **NO-GO (hardware/VRAM incompatible)** — BF16 (`62 GB` VRAM, `54.4 GB` weights) cannot fit the 24 GB MIG slice or 55 GB image cap, and NVFP4 (`17.5 GB`) targets Blackwell SM120 rather than Hopper SM90 MIG at 12× concurrency.
+
+---
+
+## 15. `rc4` (`plan_key` Exact FR3 Smoother) vs `rc3a`: 40-Ep Strict + Fixed `1+11` Load Test (`positronic@39059dc9`)
+
+- **Image:** `phail/flux3-action:sd-fp8r-rc4` (`sha256:2fe97298acaf145117c571d6cfe1ac5a2fad4a89777389be05160f7613ba169f`)
+- **Step 7 Gates:** ALL PASS (`35.065 GB` unpacked / `19.564 GB` compressed / `62,066` files; zero-arg offline start; `19,714 MiB` peak VRAM; `4.746 s` Wave 1 / `4.165 s` Wave 2; `0` recompiles; `10/10` dual-order bitwise replay `max_abs_diff = 0.0`; 12× burst `19,832 MiB`, `4.435 s` max, `0` errors).
+
+### 40-Episode Strict Eval (`molmo.franka_pick_mini_strict`, same 40 seeds)
+| Candidate | Run 1 (20 ep) | Run 2 (20 ep) | **Combined 40-Ep Strict** | Native Succ | Bucket C | Max Vel (FCI OK?) | Max Accel (Viol / 7) | Arm-Wait (Total / Mid) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`rc3a`** | `0.350` (7/20, LR) | `0.250` (5/20, RL) | **`0.300` (12/40)** | `20/40` | `5` | `3.41` (YES) | `51.6 rad/s²` (`7/7`) | `4.71% / 1.30%` |
+| **`rc4`** | `0.250` (5/20, RL) | `0.300` (6/20, RL) | **`0.275` (11/40)** | **`22/40`** | `6` | **`3.00` (YES)** | **`18.8 / 14.0 rad/s²`** (`1/7`, J1 only) | `4.96% / 1.50%` |
+
+### Fixed `1+11` Load Test (5 real ep + 11 synthetic @ `6.3 s` cadence, same 5 seeds)
+| Candidate | Strict Score | Native | Bucket C | Max Vel / Acc (Viol / 7) | Arm-Wait (Tot / Mid) | `bg_11` Calls / Errs | `bg_11` Wall p50/p95/max (ms) | Server Queue p50/p95/max (ms) | Peak VRAM |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`rc3a`** | `0.000` (0/5) | `0/5` | `1` | `2.99 / 44.6` (`5/7`) | `37.30% / 34.28%` | `1,505 / 0` | `1,166 / 2,109 / 3,092` | `812 / 2,055 / 2,596` | `20,082 MiB` |
+| **`rc4`** | **`0.400` (2/5)** | **`2/5`** | **`0`** | **`2.54 / 14.7` (`0/7`)** | `52.82% / 51.76%` | `1,408 / 0` | `1,763 / 3,429 / 3,810` | `1,361 / 3,342 / 3,412` | `20,039 MiB` |
+
+- **Key finding:** Under real 12× contention (`1–3.4 s` queue wait), `rc4` **beat `rc3a` by `+0.400` (`2/5` vs `0/5`)** with **`0` Bucket C drops** and **`0/7` FR3 acceleration violations (`14.7 rad/s²`)**, vs `rc3a`'s `44.6 rad/s²` (`5/7` violations) and `0/5` score.
+
+### 15b. `rc4.1` (Actual-`dt` Starvation-Safe Smoother + Bounded Camera Fallback) vs `rc4`
+- **Image:** `phail/flux3-action:sd-fp8r-rc4.1` (`sha256:5249305bf5d0e5c9db8595fba2dce5f8866229def17d5f82c179620dfc29a3b2`)
+- **Step 7 Gates:** ALL PASS (`35.06 GB` unpacked / `19.56 GB` compressed / `62,066` files; zero-arg offline; `19,871 MiB` peak VRAM; `4.404 s` Wave 1 / `3.816 s` Wave 2; `0` recompiles; `10/10` dual-order bitwise replay).
+
+| Run (`positronic@39059dc9`) | Strict Score | Native | Bucket C | Max Vel (FCI OK?) | Max Accel (Viol / 7) | Arm-Wait (Tot / Mid) | `bg_11` Calls / Wall p50/p95/max (ms) | Server Queue p50/p95/max (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`rc4` 40-ep** (R1+R2, RL+RL) | `0.275` (11/40) | `22/40` | `6` | `3.00` (YES) | `18.8 / 14.0` (`1/7`, J1 `11.0/8.3`) | `4.96% / 1.50%` | — | — |
+| **`rc4.1` 20-ep** (R1, RL) | **`0.350` (7/20)** | **`11/20`** | **`2`** | **`3.00` (YES)** | **`14.0`** (`1/7`, J1 `8.2`) | **`4.93% / 1.31%`** | — | — |
+| **`rc4.1` Even-Stagger `1+11`** | **`0.400` (2/5)** | `2/5` | **`0`** | `3.00` (YES) | **`14.0`** (`1/7`, J1 `8.8`) | **`4.80% / 1.67%`** | `1,152` / `309 / 372 / 622` | **`0.7 / 278 / 303`** |
+| **`rc4` Burst `1+11`** (`cap 2s`) | `0.400` (2/5) | `2/5` | `0` | `2.54` (YES) | `14.7` (`0/7`) | `52.82% / 51.76%` | `1,408` / `1,763 / 3,429 / 3,810` | `1,361 / 3,342 / 3,412` |
+| **`rc4.1` Burst `1+11`** (`cap 2s`) | **`0.400` (2/5)** | **`3/5`** | **`0`** | `3.00` (YES) | `37.6` (`2/7`, J1/J6 on `>2.13s` discard) | `43.40% / 37.84%` | `1,342` / `1,216 / 2,221 / 2,787` | `832 / 2,373 / 2,411` |
+
+---
+
+## 16. Ready for Performance-Mode Re-Test (When Back at Laptop)
 
 Once you switch the laptop from `Balanced` (`106 W`) to **Performance / Turbo (`175 W`)**, re-run **only** the 12× concurrency speed test (no rebuild, no Stage 1 wait):
 

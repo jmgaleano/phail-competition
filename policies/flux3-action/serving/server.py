@@ -153,7 +153,11 @@ class Flux3Session(Session):
         self._rtc = rtc
         self._stats = stats
         self._auto_camera_order = bool(auto_camera_order)
-        self._camera_voter = camera_detector.ShoulderCameraVoter() if self._auto_camera_order else None
+        self._camera_voter = (
+            camera_detector.ShoulderCameraVoter(bounded_fallback=_env_flag('FLUX_CAMERA_BOUNDED_FALLBACK', default=True))
+            if self._auto_camera_order
+            else None
+        )
         self._camera_reported = False
         self._smoother = (
             splice_smoother.SpliceSmoother(fps=policy.config.fps, blend_steps=splice_blend_steps)
@@ -201,11 +205,38 @@ class Flux3Session(Session):
         committed = actions[skipped : skipped + count].copy()
         return committed if len(committed) else None
 
+    def _extract_plan_prefix(self, context: dict) -> tuple[np.ndarray | None, float]:
+        """Extract client-executing remaining actions and recent client latency for SpliceSmoother."""
+        for timing in context.get(keys.CALL_TIMINGS, ()):
+            elapsed = timing.get(keys.ELAPSED_SEC)
+            if type(elapsed) in (int, float) and math.isfinite(elapsed) and elapsed >= 0:
+                self._latencies.append(float(elapsed))
+        delay = max(self._latencies, default=0.0)
+        prefix = context.get(keys.RTC.ACTION_PREFIX)
+        if not isinstance(prefix, dict):
+            return None, delay
+        targets = prefix.get(keys.RTC.PREFIX_ACTIONS)
+        if not isinstance(targets, list) or not targets:
+            return None, delay
+        try:
+            actions = np.asarray([t[keys.ACTION] for t in targets], dtype=np.float32)
+            obs_offset = float(prefix.get(keys.RTC.OBSERVATION_OFFSET_SEC, 0.0))
+            skipped = max(0, math.floor(_action_position(-obs_offset, self._policy.config.fps)))
+            rem = actions[skipped:]
+            return (rem if len(rem) > 0 else None), delay
+        except Exception:
+            return None, delay
+
     def infer(self, observation: Any) -> Any:
+        remaining_actions: np.ndarray | None = None
+        client_delay_s = 0.0
         if self._rtc is None:
-            if keys.RTC.FIELD in observation:
-                raise ValueError('This session does not enable RTC')
             committed = None
+            if isinstance(observation, dict) and keys.RTC.FIELD in observation:
+                if self._smoother is not None:
+                    remaining_actions, client_delay_s = self._extract_plan_prefix(observation[keys.RTC.FIELD])
+                else:
+                    raise ValueError('This session does not enable RTC')
         else:
             committed = self._committed_actions(observation[keys.RTC.FIELD])
         if self._camera_voter is not None and isinstance(observation, dict):
@@ -241,9 +272,11 @@ class Flux3Session(Session):
             if q_obs.ndim == 2:
                 q_obs = q_obs[-1]
             g_obs = float(np.asarray(observation[keys.GRIPPER_POSITION], dtype=np.float32).reshape(-1)[-1])
-            delay_est = max(self._recent_infer_s, default=0.0) if self._queries > 0 else 0.0
-            skip_ticks = round(delay_est * self._policy.config.fps)
-            result = self._smoother.process(result, q_obs, g_obs, skip_ticks=skip_ticks)
+            delay_est = max(client_delay_s, max(self._recent_infer_s, default=0.0)) if self._queries > 0 else 0.0
+            skip_ticks = math.ceil(delay_est / self._smoother.dt) if delay_est > 0.0 else 0
+            result = self._smoother.process(
+                result, q_obs, g_obs, skip_ticks=skip_ticks, remaining_actions=remaining_actions
+            )
         if self._stats is not None:
             self._stats.record_infer(infer_s * 1000.0)
         self._queries += 1
@@ -327,7 +360,11 @@ class Flux3Model(Model):
             self._validate_rtc(rtc, horizon)
         return Flux3Session(
             self._policy,
-            recipe.client_stack(fps=self._policy.config.fps, **params),
+            recipe.client_stack(
+                fps=self._policy.config.fps,
+                plan_prefix_for_smoother=self._enable_splice_smoother,
+                **params,
+            ),
             rtc=rtc,
             stats=self._stats,
             auto_camera_order=self._auto_camera_order,

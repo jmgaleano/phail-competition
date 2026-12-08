@@ -1,0 +1,24 @@
+# Prepared real-robot smoke-test plan for rc3b (DO NOT FILE without explicit user GO).
+# Before filing: push phail/flux3-action:sd-fp8r-rc3b to Docker Hub and replace <RC3B_REPO_DIGEST>
+# with its exact pushed RepoDigest (sha256:...).
+#
+# Estimated max credit hold (tariff: 2.0 credits/ep + 1.0 credit/min, 10s rounding):
+#   2 episodes x (2.0 + 2.0 min x 1.0) = 8.0 credits max hold (out of 10.0 credits available).
+#
+# Command to file ONLY after explicit user GO:
+#   positronic eval run --from-file=plans/rc3b_real_robot_smoke.yaml
+
+request_type:
+  type: private_eval
+  org: user-56b68071b0c7ce4d
+rig_shape: franka
+policy_preset: production
+cap_per_episode_sec: 120
+tasks:
+  - banana-on-left-plate
+endpoints:
+  - name: flux3-rc3b
+    kind: image
+    wire: websocket
+    image: docker.io/galeano1/flux3-action@sha256:c6288f40c042efd7f90f31d67c4c8ab22d93404d3b85e88fd594ff1b1314b2e7
+episodes_per_endpoint: 2
