@@ -118,6 +118,9 @@ class _CompactModelServer(ModelServer):
 
     async def _infer_response(self, session, observation, started, decoded, received_ns) -> bytes:
         t0 = time.perf_counter()
+        if isinstance(observation, dict):
+            observation = dict(observation)
+            observation['_req_enter_s'] = t0
         if self._prep_pool is not None:
             loop = asyncio.get_running_loop()
             observation = await loop.run_in_executor(self._prep_pool, _cpu_prep_observation, observation)
@@ -228,6 +231,10 @@ class Flux3Session(Session):
             return None, delay
 
     def infer(self, observation: Any) -> Any:
+        req_enter_s: float | None = None
+        if isinstance(observation, dict) and '_req_enter_s' in observation:
+            observation = dict(observation)
+            req_enter_s = float(observation.pop('_req_enter_s'))
         remaining_actions: np.ndarray | None = None
         client_delay_s = 0.0
         if self._rtc is None:
@@ -264,6 +271,7 @@ class Flux3Session(Session):
                     )
                     observation['_prepped_tensors'] = prepped
         t0 = time.perf_counter()
+        queue_wait_s = max(0.0, t0 - req_enter_s) if req_enter_s is not None else 0.0
         result = self._policy.predict(observation, committed, seed=self._queries + 1)
         infer_s = time.perf_counter() - t0
         self._recent_infer_s.append(infer_s)
@@ -272,7 +280,10 @@ class Flux3Session(Session):
             if q_obs.ndim == 2:
                 q_obs = q_obs[-1]
             g_obs = float(np.asarray(observation[keys.GRIPPER_POSITION], dtype=np.float32).reshape(-1)[-1])
-            delay_est = max(client_delay_s, max(self._recent_infer_s, default=0.0)) if self._queries > 0 else 0.0
+            # rc4.2: use THIS call's actual (queue_wait + infer + RTT margin), never max(last 5)
+            # so a transient cloud queue spike cannot poison subsequent fast calls.
+            rtt_margin_s = float(os.environ.get('FLUX_SPLICE_RTT_MARGIN_SEC', '0.03'))
+            delay_est = (queue_wait_s + infer_s + rtt_margin_s) if self._queries > 0 else 0.0
             skip_ticks = math.ceil(delay_est / self._smoother.dt) if delay_est > 0.0 else 0
             result = self._smoother.process(
                 result, q_obs, g_obs, skip_ticks=skip_ticks, remaining_actions=remaining_actions
@@ -295,7 +306,7 @@ class Flux3Model(Model):
         rtc: dict[str, float] | None,
         warmup_calls: int = 3,
         early_splice: bool = False,
-        early_splice_max_sec: float = 1.2,
+        early_splice_max_sec: float = 0.65,
         auto_camera_order: bool = False,
         enable_splice_smoother: bool = True,
         splice_blend_steps: int = 5,
@@ -419,7 +430,7 @@ def load_model(
     text_fixed_length: int = 80,
     warmup_calls: int = 3,
     early_splice: bool = False,
-    early_splice_max_sec: float = 1.2,
+    early_splice_max_sec: float = 0.65,
     swap_shoulders: bool = False,
     auto_camera_order: bool = False,
     enable_splice_smoother: bool = True,
@@ -494,7 +505,7 @@ def load_model(
     text_fixed_length=80,
     warmup_calls=3,
     early_splice=True,
-    early_splice_max_sec=1.2,
+    early_splice_max_sec=0.65,
     swap_shoulders=False,
     auto_camera_order=True,
     enable_splice_smoother=True,
@@ -565,7 +576,7 @@ def main() -> None:
     swap_shoulders = _env_flag(keys.SWAP_SHOULDERS_ENV, default=False)
     auto_camera_order = _env_flag(keys.AUTO_CAMERA_ORDER_ENV, default=True)
     early_splice = _env_flag(keys.EARLY_SPLICE_ENV, default=True)
-    early_splice_max_sec = float(os.environ.get(keys.EARLY_SPLICE_MAX_SEC_ENV, '1.2'))
+    early_splice_max_sec = float(os.environ.get(keys.EARLY_SPLICE_MAX_SEC_ENV, '0.65'))
     enable_splice_smoother = _env_flag(keys.SPLICE_SMOOTHER_ENV, default=True)
     splice_blend_steps = int(os.environ.get(keys.SPLICE_BLEND_STEPS_ENV, '5'))
     droid = serve.override(

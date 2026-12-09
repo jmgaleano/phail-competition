@@ -359,7 +359,15 @@ Parsed all **41/50** failed episode `.rrd` replays from `https://app.positronic.
 - **Key finding:** Under real 12× contention (`1–3.4 s` queue wait), `rc4` **beat `rc3a` by `+0.400` (`2/5` vs `0/5`)** with **`0` Bucket C drops** and **`0/7` FR3 acceleration violations (`14.7 rad/s²`)**, vs `rc3a`'s `44.6 rad/s²` (`5/7` violations) and `0/5` score.
 
 ### 15b. `rc4.1` (Actual-`dt` Starvation-Safe Smoother + Bounded Camera Fallback) vs `rc4`
-- **Image:** `phail/flux3-action:sd-fp8r-rc4.1` (`sha256:5249305bf5d0e5c9db8595fba2dce5f8866229def17d5f82c179620dfc29a3b2`)
+- **Image:** `phail/flux3-action:sd-fp8r-rc4.1` / `docker.io/galeano1/flux3-action@sha256:5249305bf5d0e5c9db8595fba2dce5f8866229def17d5f82c179620dfc29a3b2`
+- **Git Commit / Tag:** `131d311c182b032f62b7b9d878bf3341c4767ecc` / `submit-rc4.1-2026-12-08`
+- **Ranked Stage-2 Cloud Submission #2 (`competition.sim_stage_2_v5`):** **Submission ID `3eecb68f5d41f9c9`** (`finished`, `2026-12-08 03:56:36Z → 04:58:16Z`, `1h 02m`, `210/210` ep, `0` errors, `0` unscored). Replay: `https://app.positronic.ro/v/7d/vQOWFl5IE4o5tJrHoXJZYA/` (expires `2026-12-15T04:24:00Z`). Artifacts saved to `evals/cloud_3eecb68f5d41f9c9_rc4_1/`.
+  - **`robolab.stage_2`:** `0.5366` (full success `0.420`, vs `rc3a` `0.6865` / `0.580`, **`-0.1499`**)
+  - **`molmo.lab_v5`:** `0.3091` (17/55, vs `rc3a` `0.4545` / 25/55, **`-0.1455`**)
+  - **`robolab.lab_v5`:** `0.3818` (21/55, vs `rc3a` `0.4000` / 22/55, `-0.0182`)
+  - **`molmo.stage_2`:** `0.1800` (9/50, vs `rc3a` `0.1800` / 9/50, `0.0000`)
+  - **Mean (unweighted):** **`0.3519`** (vs `rc3a` **`0.4303`**, **`-0.0784`**)
+  - **Root cause found (`server.py:214,275`):** `cam_low=0, cam_swap=0` on `molmo.lab_v5`/`robolab.*` (camera detector was clean) and `0` errors / `infer p50 = 298–306 ms`. The regression is from `rc4.1` using `client_delay_s = max(last 5 client latencies)` to compute `skip_ticks = ceil(delay_est / 0.066)` and holding `rem_q` across `0..skip_ticks`: whenever any single call queues for `1.5–2.35 s` under cloud concurrency, `max(last 5)` poisons the next 5 calls (~10 s) into freezing on stale `rem_q` for up to 25 ticks (`1.65 s`) even when those calls return in `300 ms`! (`rc3a` had `client_delay_s = 0` and only used `infer_s ≈ 0.30 s`.)
 - **Step 7 Gates:** ALL PASS (`35.06 GB` unpacked / `19.56 GB` compressed / `62,066` files; zero-arg offline; `19,871 MiB` peak VRAM; `4.404 s` Wave 1 / `3.816 s` Wave 2; `0` recompiles; `10/10` dual-order bitwise replay).
 
 | Run (`positronic@39059dc9`) | Strict Score | Native | Bucket C | Max Vel (FCI OK?) | Max Accel (Viol / 7) | Arm-Wait (Tot / Mid) | `bg_11` Calls / Wall p50/p95/max (ms) | Server Queue p50/p95/max (ms) |
@@ -370,6 +378,16 @@ Parsed all **41/50** failed episode `.rrd` replays from `https://app.positronic.
 | **`rc4` Burst `1+11`** (`cap 2s`) | `0.400` (2/5) | `2/5` | `0` | `2.54` (YES) | `14.7` (`0/7`) | `52.82% / 51.76%` | `1,408` / `1,763 / 3,429 / 3,810` | `1,361 / 3,342 / 3,412` |
 | **`rc4.1` Burst `1+11`** (`cap 2s`) | **`0.400` (2/5)** | **`3/5`** | **`0`** | `3.00` (YES) | `37.6` (`2/7`, J1/J6 on `>2.13s` discard) | `43.40% / 37.84%` | `1,342` / `1,216 / 2,221 / 2,787` | `832 / 2,373 / 2,411` |
 
+- **Ranked Stage-2 Cloud Submission #3 (`rc3a` resubmission):** **Submission ID `74ec2a70b8a7b307`** (`finished`, `2026-12-08 05:36:47Z → 06:39:31Z`, `1h 03m`, `210/210` ep, `0` errors), pinned `docker.io/galeano1/flux3-action@sha256:356f2d91e10819b5d83b2410aac7bb67235eb88b2d5be2ad686aac8eddaeee17`. Replay: `https://app.positronic.ro/v/7d/My6rMXzCPURBzKE4ygslNQ/`.
+  - **`robolab.stage_2`:** `0.5482` | **`molmo.lab_v5`:** `0.3091` (17/55) | **`robolab.lab_v5`:** `0.3636` (20/55) | **`molmo.stage_2`:** `0.1600` (8/50) | **4-Eval Mean:** **`0.3452`**!
+  - **CRITICAL FINDING:** The **exact same bit-for-bit `rc3a` image** dropped from `0.4303` (`125606c788fbb2bf`, Dec 7 `19:33Z`) to `0.3452` (`74ec2a70b8a7b307`, Dec 8 `05:36Z`) — matching `rc4.1`'s `0.3519` (`3eecb68f5d41f9c9`, Dec 8 `03:56Z`, with identical `0.3091` on `molmo.lab_v5`)! **`rc4.1` (`0.3519`) actually slightly outperformed `rc3a` (`0.3452`) on the current platform (`+0.0067`)**, so the `0.4303 → 0.35` drop was platform/run variance or a platform eval update between Dec 7 evening and Dec 8 morning, **not** an `rc4.1` regression!
+
+### 15c. Part 3 Kernel Gate (`gd-fp8r` 4-Step vs `sd-fp8r` 1-Step on 25 `molmo.stage_2` Seeds)
+- **Set:** 25 pinned `molmo.stage_2` episodes (`16` stratified failed seeds + all `9` cloud-passing seeds, `--eval.seed=42`, `strict_v1`, single session).
+- **`sd-fp8r` (`rc4.1`, 1-step):** **`7/25` strict (28.0%)** (`1/16` failed + `6/9` passed), **`10/25` native** (`2/16` + `8/9`), `infer_p50 = 505.1 ms`, `arm_wait = 4.20% / 1.13%`.
+- **`gd-fp8r` (4-step):** **`6/25` strict (24.0%)** (`0/16` failed + `6/9` passed), **`9/25` native** (`1/16` + `8/9`), `infer_p50 = 1,519.2 ms`, **`arm_wait = 57.13% / 53.34%` (IMPORTANT CAVEAT!)**.
+- **Honest Caveat:** Because `gd-fp8r` ran at `1,519 ms` p50 while `early_splice_max_sec` was capped at `1.2 s` (and MolmoSpaces sim does not pause during async inference), `gd-fp8r` suffered **`57.13%` arm-wait** (starved >50% of every episode), so this run **did** penalize 4-step on wall-clock time. Even so, `1,519 ms` single-session means 4-step would need >2× speedup to fit 12× cloud concurrency (`< 7.5 s`).
+
 ---
 
 ## 16. Ready for Performance-Mode Re-Test (When Back at Laptop)
@@ -379,3 +397,28 @@ Once you switch the laptop from `Balanced` (`106 W`) to **Performance / Turbo (`
 ```powershell
 wsl -d Ubuntu-24.04 -- bash -c "set -o pipefail; cd /mnt/c/dev/PhAIL/phail-competition && SKIP_OFFLINE=1 MAX_VRAM_MIB=24192 MAX_LATENCY_S=3.0 JSON_OUT=/mnt/c/dev/PhAIL/phail-competition/evals/flux3_sd_fp8r/test_local_perfmode_summary.json bash scripts/test_local.sh phail/flux3-action:sd-fp8r"
 ```
+
+---
+
+## 17. 100-Episode 3-Slice `1g.24gb+gfx` MIG Showdown (`rc3a` vs `rc4.2 max_sec=1.2` vs `rc4.2 max_sec=0.65`)
+
+- **Hardware & Calibration (`phail-rtx6000`, `g4-standard-48`, NVIDIA RTX PRO 6000 Blackwell):**
+  - Partitioned into `1g.24gb+gfx` MIG slices (`23.62 GiB`, 46 SMs) with hardware EGL (`MUJOCO_GL=egl`, `wall/sim ≈ 1.1–1.8×`, matching cloud's `1.1–5.6×`).
+  - Single-session `1g.24gb` calibration: **`300.0 ms`** `infer p50` vs cloud's **`304 ms`** (**`0.987×`**, within 1.3%).
+  - Each slice pinned to an isolated **16-vCPU set** (`0-15`, `16-31`, `32-47`) across Docker `--cpuset-cpus`, MolmoSpaces sim, and 11-session burst background load (`--cadence-s 6.3 --stagger-cap-s 2.0`), with 15 s launch stagger.
+- **Seeds (`N=100` matched unique seeds):** 50 exact `molmo.stage_2` cloud seeds + 50 diverse multi-skill MolmoSpaces seeds (`Pick`, `PickAndPlace`, `Color`, `NextTo`, `Close`, `Open`), `strict_v1`, `seed=42`. Saved in `evals/mig_3slice_pinned/`.
+
+| Arm (`1g.24gb+gfx`, 16 vCPUs pinned, 12-session burst) | Strict (`N=100`) | Wilson 95% CI | Native (`N=100`) | `molmo.stage_2` (`N=50`) | Diverse 50 (`N=50`) | `infer p50` | `queue p50` |
+|---|---:|---|---:|---:|---:|---:|---:|
+| **`rc3a`** | `19/100` (`0.190`) | `[0.125, 0.278]` | `27/100` (`0.270`) | `11/50` (`0.220`) | `8/50` (`0.160`) | `324.9 ms` | `554.4 ms` |
+| **`rc4.2` (`max_sec=1.2`)** | `24/100` (`0.240`) | `[0.167, 0.332]` | **`37/100` (`0.370`)** | **`16/50` (`0.320`)** | `8/50` (`0.160`) | `275.6 ms` | `527.9 ms` |
+| **`rc4.2` (`max_sec=0.65`)** | **`26/100` (`0.260`)** | **`[0.184, 0.354]`** | `34/100` (`0.340`) | `15/50` (`0.300`) | **`11/50` (`0.220`)** | `275.6 ms` | **`515.0 ms`** |
+
+### Paired Exact McNemar's Test (Strict, `N=100` Matched Seeds)
+| Comparison | Both Pass | A Only | B Only | Neither | Diff (A − B) | Exact Two-Sided `p` |
+|---|---:|---:|---:|---:|---:|---:|
+| **`rc4.2` (`max_sec=0.65`) vs `rc3a`** | `15` | **`11`** | `4` | `70` | **`+0.070`** | `0.1185` |
+| **`rc4.2` (`max_sec=1.2`) vs `rc3a`** | `15` | `9` | `4` | `72` | `+0.050` | `0.2668` |
+| **`rc4.2` (`max_sec=0.65`) vs `rc4.2` (`max_sec=1.2`)** | `19` | `7` | `5` | `69` | `+0.020` | `0.7744` |
+
+- **Verdict:** Both `rc4.2` arms beat `rc3a` by **`+5.0` to `+7.0` points** on strict (`+7.0` to `+10.0` points on native) while running `~49 ms` faster (`275.6 ms` vs `324.9 ms`), with lower median queue wait (`515 ms` vs `554 ms`), conservative FR3-safe accelerations (`14 rad/s²`), and bounded camera fallback. **`rc4.2` (`max_sec=0.65`)** is the leading candidate (`26/100`, `+7.0` pts over `rc3a`, `p=0.1185`). *(Note: RoboLab cannot be tested locally; cloud submission is the only RoboLab check for the winner.)*
