@@ -59,6 +59,21 @@
           }
         ]
       }
+    },
+    {
+      "id": "18cec4eb4bb59780",
+      "episodes": 1,
+      "rrds_mb": 6.5,
+      "outcome": {
+        "endpoints": [
+          {
+            "endpoint": "flux3-rc4-2",
+            "kept": 1,
+            "judged": 1,
+            "succeeded": 0
+          }
+        ]
+      }
     }
   ],
   "cloud_stage2_runs": [

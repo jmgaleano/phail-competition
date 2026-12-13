@@ -494,17 +494,23 @@ wsl -d Ubuntu-24.04 -- bash -c "set -o pipefail; cd /mnt/c/dev/PhAIL/phail-compe
   - `fold-the-towel`: **`0/2` (0%)** (`90s`, `90s`)
 - **Updated Combined Real-Franka Record (before final `fold-the-towel`):** **`11/20` (`55.0%`)** across 10 diverse cluttered tasks (`9/18` = `50.0%` on locked `rc4.2`, `2/2` on `rc3b`).
 
-### Final Credit Burn: `fold-the-towel` (`18cec4eb4bb59780`)
-- **Run ID:** `18cec4eb4bb59780` (`plans/rc4_2_fold_towel_final.yaml`, filed `2026-12-13 06:32:05Z`, `cap_per_episode_sec: 120`, `episodes_per_endpoint: 1`, `4.0` credits held, `0.33` credits unreserved, `queue_position: 2` at archive time).
+### Final Credit Burn: `fold-the-towel` (`18cec4eb4bb59780`, Locked `rc4.2`)
+- **Run ID:** `18cec4eb4bb59780` (`plans/rc4_2_fold_towel_final.yaml`, `2026-12-13 07:27:23Z → 07:33:52Z`, `cap_per_episode_sec: 120`, `episodes_per_endpoint: 1`, `2.67` credits actual cost / `4.0` max hold, `1.67` credits remaining).
+- **Judged Outcome (`kept=1, judged=1, succeeded=0`):** `fold-the-towel` — **Fail** (reached stage `"moving it"`, `39 s`, `0` safety stops).
+- **Video & Report Links (expire `2026-12-20`):**
+  - Replay: `https://app.positronic.ro/v/7d/d0OAL6k8LHMeOuvfoUSSXA/`
+  - Report: `https://app.positronic.ro/v/7d/JTVuqmqdP74jdtFgsWSyvA/`
+- **Final Career Real-Franka Record:** **`11/21` (`52.4%`)** across 10 diverse cluttered tasks (`9/19` = `47.4%` on locked `rc4.2`, `2/2` on `rc3b`).
 
 ### Local Archive Inventory
 All real-robot replays (`.rrd` files — kept locally on disk, gitignored), HTML reports, episode metadata, and Stage-2 cloud JSON/log outputs are archived under `evals/`:
 - **Summary:** `evals/archive_summary.json`
-- **Real-robot archives (`20` `.rrd` replays, `119.7 MB` total):**
+- **Real-robot archives (`21` `.rrd` replays, `126.2 MB` total):**
   - `evals/real_robot_archive/6d093a055ec16973/` (`2` RRDs, `5.6 MB`, `2/2`)
   - `evals/real_robot_archive/445ba6dda6739b7b/` (`4` RRDs, `9.1 MB`, `4/4`)
   - `evals/real_robot_archive/f9f165b8a5673d9/` (`6` RRDs, `22.0 MB`, `3/6`)
   - `evals/real_robot_archive/4248bafbf032332e/` (`8` RRDs, `83.0 MB`, `2/8`)
+  - `evals/real_robot_archive/18cec4eb4bb59780/` (`1` RRD, `6.5 MB`, `0/1`)
 - **Cloud Stage-2 archives:**
   - `evals/cloud_5958471fc97e5a31/` (`rc4.2` Try 1, mean `0.3840`)
   - `evals/cloud_f46c76d4fad929c/` (`rc4.2` Try 1.5, mean `0.3645`)

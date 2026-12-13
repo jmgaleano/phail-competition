@@ -1,0 +1,10 @@
+submission 18cec4eb4bb59780 finished
+  resolved: {'episodes_total': 1, 'tasks': [{'task_id': 'fold-the-towel', 'endpoints': [{'name': 'flux3-rc4-2', 'kind': 'image', 'wire': 'websocket', 'address': None, 'provider': None, 'spec': None, 'query': None, 'policy_spec': None, 'episodes': 1, 'cap_per_episode_sec': None, 'policy_preset': None}], 'cap_per_episode_sec': 120, 'policy_preset': 'production', 'tote_placement': 'none', 'start_pose': 'nominal', 'camera_vantage': 'droid', 'external_cameras': {'side': 'right'}, 'clutter': {'count_min': 4, 'count_max': 8, 'large_cap': 1, 'medium_cap': 2}, 'clutter_objects': ['Maxwell House Coffee can', 'Compartment box', 'Fork', 'Small bin'], 'episode_order': ['flux3-rc4-2']}], 'rig_shape': 'franka', 'credit_quote': {'terms': {'version': 'a0c35b450e1c5221d07cf61b9b3b3214c7d7bb39d05cceb214610a2e5e65a9e1', 'episode_units': 120000000000, 'minute_units': 60000000000, 'duration_rounding_sec': 10}, 'lines': [{'task_pos': 0, 'endpoint': 'flux3-rc4-2', 'count': 1, 'cap_ns': 120000000000, 'max_units': 240000000000}], 'total_units': 240000000000}}
+  replay: {'url': 'https://app.positronic.ro/v/7d/d0OAL6k8LHMeOuvfoUSSXA/', 'expires_at': '2026-12-20T07:34:05.242061Z'}
+  report: {'url': 'https://app.positronic.ro/v/7d/JTVuqmqdP74jdtFgsWSyvA/', 'expires_at': '2026-12-20T07:36:54.774923Z'}
+  outcome: {'endpoints': [{'endpoint': 'flux3-rc4-2', 'kept': 1, 'judged': 1, 'succeeded': 0}]}
+  started_at: 2026-12-13T07:27:23.528681Z
+  scores: None
+  artifacts: {'result': 's3://personal-recordings/user-56b68071b0c7ce4d/131226/jm-1/', 'diagnostics': None, 'policy_log': None}
+  episodes: {'total': 1, 'done': 1, 'outstanding': 0}
+  runs: [{'run_tag': '1', 'started_at': '2026-12-13T07:27:23.528681Z', 'ended_at': '2026-12-13T07:33:52.411416Z', 'episodes': {'total': 1, 'done': 1, 'outstanding': 0}}]
