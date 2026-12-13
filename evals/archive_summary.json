@@ -1,0 +1,96 @@
+{
+  "real_robot_runs": [
+    {
+      "id": "6d093a055ec16973",
+      "episodes": 2,
+      "rrds_mb": 5.6,
+      "outcome": {
+        "endpoints": [
+          {
+            "endpoint": "flux3-rc3b",
+            "kept": 2,
+            "judged": 2,
+            "succeeded": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "445ba6dda6739b7b",
+      "episodes": 4,
+      "rrds_mb": 9.1,
+      "outcome": {
+        "endpoints": [
+          {
+            "endpoint": "flux3-rc4-2",
+            "kept": 4,
+            "judged": 4,
+            "succeeded": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "f9f165b8a5673d9",
+      "episodes": 6,
+      "rrds_mb": 22.0,
+      "outcome": {
+        "endpoints": [
+          {
+            "endpoint": "flux3-rc4-2",
+            "kept": 6,
+            "judged": 6,
+            "succeeded": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "4248bafbf032332e",
+      "episodes": 8,
+      "rrds_mb": 83.0,
+      "outcome": {
+        "endpoints": [
+          {
+            "endpoint": "flux3-rc4-2",
+            "kept": 8,
+            "judged": 8,
+            "succeeded": 2
+          }
+        ]
+      }
+    }
+  ],
+  "cloud_stage2_runs": [
+    {
+      "id": "5958471fc97e5a31",
+      "mean": 0.384,
+      "scores": {
+        "molmo.stage_2": 0.18,
+        "molmo.lab_v5": 0.3636,
+        "robolab.stage_2": 0.6649,
+        "robolab.lab_v5": 0.3273
+      }
+    },
+    {
+      "id": "f46c76d4fad929c",
+      "mean": 0.3645,
+      "scores": {
+        "molmo.stage_2": 0.16,
+        "molmo.lab_v5": 0.3273,
+        "robolab.stage_2": 0.6433,
+        "robolab.lab_v5": 0.3273
+      }
+    },
+    {
+      "id": "7185c4b91ae60917",
+      "mean": 0.4404,
+      "scores": {
+        "molmo.stage_2": 0.2,
+        "molmo.lab_v5": 0.4727,
+        "robolab.stage_2": 0.6525,
+        "robolab.lab_v5": 0.4364
+      }
+    }
+  ]
+}

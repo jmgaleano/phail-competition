@@ -1,0 +1,24 @@
+# Real-robot 4-task showcase plan for rc4.2 (explicitly approved 2026-12-12 23:37 EST).
+# Tests 4 new real-world capabilities: deformable, multi-step, reorientation, multi-object.
+#
+# Credit hold calculation (tariff: 2.0 credits/ep + 1.0 credit/min, 10s rounding):
+#   4 tasks x 2 episodes = 8 episodes x (2.0 + 1.5 min x 1.0) = 28.0 credits max hold
+#   (out of 31.33 credits available; actual charge is lower when episodes finish early).
+
+request_type:
+  type: private_eval
+  org: user-56b68071b0c7ce4d
+rig_shape: franka
+policy_preset: production
+cap_per_episode_sec: 90
+tasks:
+  - fold-the-towel
+  - cup-in-drawer-then-close
+  - flip-over-the-plate
+  - three-spoons-into-grey-tote
+endpoints:
+  - name: flux3-rc4-2
+    kind: image
+    wire: websocket
+    image: docker.io/galeano1/flux3-action@sha256:f6913db50e76b9ef18770c76db6b44481069101119f05e9b023acd9c42d646b5
+episodes_per_endpoint: 2

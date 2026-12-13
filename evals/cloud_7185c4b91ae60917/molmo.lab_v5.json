@@ -1,0 +1,681 @@
+{
+  "artifact_location": "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/",
+  "attempt_location": null,
+  "episode_locations": [
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/36/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/31/episodes/000000000000/000000000098/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/12/episodes/000000000000/000000000014/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/48/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/9/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/58/episodes/000000000000/000000000074/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/43/episodes/000000000000/000000000010/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/15/episodes/000000000000/000000000003/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/14/episodes/000000000000/000000000003/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/33/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/37/episodes/000000000000/000000000004/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/46/episodes/000000000000/000000000073/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/7/episodes/000000000000/000000000078/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/55/episodes/000000000000/000000000003/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/50/episodes/000000000000/000000000012/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/2/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/22/episodes/000000000000/000000000005/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/52/episodes/000000000000/000000000011/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/30/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/53/episodes/000000000000/000000000002/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/47/episodes/000000000000/000000000003/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/34/episodes/000000000000/000000000071/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/45/episodes/000000000000/000000000004/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/6/episodes/000000000000/000000000011/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/25/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/54/episodes/000000000000/000000000005/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/51/episodes/000000000000/000000000094/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/10/episodes/000000000000/000000000013/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/35/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/5/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/40/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/42/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/8/episodes/000000000000/000000000012/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/16/episodes/000000000000/000000000004/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/44/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/24/episodes/000000000000/000000000009/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/56/episodes/000000000000/000000000004/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/28/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/32/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/39/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/26/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/1/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/3/episodes/000000000000/000000000002/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/23/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/49/episodes/000000000000/000000000011/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/38/episodes/000000000000/000000000009/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/19/episodes/000000000000/000000000005/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/11/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/41/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/27/episodes/000000000000/000000000005/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/4/episodes/000000000000/000000000003/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/57/episodes/000000000000/000000000007/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/13/episodes/000000000000/000000000002/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/29/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/70c784d74976b3df/attempts/18/episodes/000000000000/000000000004/"
+  ],
+  "error": null,
+  "reason_code": null,
+  "run_id": "8bbe13e2a9ed806",
+  "scores": {
+    "episodes": 55,
+    "per_task": {
+      "droid-sim-v0/droid-banana-in-the-basket/DroidTask_banana_in_the_basket/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-banana-onto-table/DroidTask_banana_onto_table/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-banana-out-of-bowl/DroidTask_banana_out_of_bowl/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-blocks-in-the-bowl/DroidTask_blocks_in_the_bowl/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-blocks-out-of-bowl/DroidTask_blocks_out_of_bowl/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-blue-cup-on-the-tray/DroidTask_blue_cup_on_the_tray/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-bottle-from-box-to-table/DroidTask_bottle_from_box_to_table/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-bottle-on-the-tray/DroidTask_bottle_on_the_tray/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-bottle-on-top-of-book/DroidTask_bottle_on_top_of_book/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-close-the-top-drawer/DroidTask_close_the_top_drawer/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-cube-from-box-to-table/DroidTask_cube_from_box_to_table/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-cube-in-drawer-close/DroidTask_cube_in_drawer_close/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-cube-out-of-the-basket/DroidTask_cube_out_of_the_basket/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-cube-out-of-the-bowl/DroidTask_cube_out_of_the_bowl/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-cup-in-the-drawer/DroidTask_cup_in_the_drawer/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-cup-on-the-notebook/DroidTask_cup_on_the_notebook/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-cup-out-of-the-box/DroidTask_cup_out_of_the_box/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-flip-over-the-plate/DroidTask_flip_over_the_plate/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-flip-the-cup-over/DroidTask_flip_the_cup_over/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-fork-inside-open-drawer/DroidTask_fork_inside_open_drawer/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-knife-in-the-cup/DroidTask_knife_in_the_cup/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-knife-in-the-drawer/DroidTask_knife_in_the_drawer/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-lid-off-the-pan/DroidTask_lid_off_the_pan/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-marker-beside-the-mug/DroidTask_marker_beside_the_mug/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-marker-in-bowl/DroidTask_marker_in_bowl/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-marker-out-of-the-mug/DroidTask_marker_out_of_the_mug/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-marker-to-right-of-table/DroidTask_marker_to_right_of_table/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-move-basket-right/DroidTask_move_basket_right/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-move-bowl-right/DroidTask_move_bowl_right/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-move-box-left/DroidTask_move_box_left/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-move-marker-left/DroidTask_move_marker_left/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-move-mug-left/DroidTask_move_mug_left/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-move-mug-right/DroidTask_move_mug_right/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-move-pan-left/DroidTask_move_pan_left/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-move-spoon-left/DroidTask_move_spoon_left/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-move-spoon-right/DroidTask_move_spoon_right/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-move-toy-left/DroidTask_move_toy_left/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-mug-out-of-the-box/DroidTask_mug_out_of_the_box/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-orange-block-on-green-block/DroidTask_orange_block_on_green_block/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-pen-from-cup-to-book/DroidTask_pen_from_cup_to_book/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-pen-in-the-bowl/DroidTask_pen_in_the_bowl/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-pen-out-of-the-glass/DroidTask_pen_out_of_the_glass/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-place-cube-on-table/DroidTask_place_cube_on_table/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-place-mug-on-table/DroidTask_place_mug_on_table/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-put-cube-in-bowl/DroidTask_put_cube_in_bowl/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-screwdriver-from-cup-to-table/DroidTask_screwdriver_from_cup_to_table/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-screwdriver-in-drawer-close/DroidTask_screwdriver_in_drawer_close/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-sponge-out-of-the-drawer/DroidTask_sponge_out_of_the_drawer/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-spoon-in-cup-then-table/DroidTask_spoon_in_cup_then_table/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-stack-the-cups/DroidTask_stack_the_cups/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-toy-onto-the-plate/DroidTask_toy_onto_the_plate/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-turn-the-marker-right/DroidTask_turn_the_marker_right/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-unstack-the-boxes/DroidTask_unstack_the_boxes/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-yellow-block-in-blue-cup/DroidTask_yellow_block_in_blue_cup/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "droid-sim-v0/droid-yellow-block-in-cup/DroidTask_yellow_block_in_cup/v10/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      }
+    },
+    "primary": 0.4727272727272727,
+    "sim_time": [
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-banana-in-the-basket/DroidTask_banana_in_the_basket/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 44.616,
+        "task": "droid-sim-v0/droid-marker-to-right-of-table/DroidTask_marker_to_right_of_table/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-close-the-top-drawer/DroidTask_close_the_top_drawer/v10/0"
+      },
+      {
+        "limit_s": 220.0,
+        "sim_s": 28.842,
+        "task": "droid-sim-v0/droid-banana-onto-table/DroidTask_banana_onto_table/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-knife-in-the-cup/DroidTask_knife_in_the_cup/v10/0"
+      },
+      {
+        "limit_s": 120.0,
+        "sim_s": 120.054,
+        "task": "droid-sim-v0/droid-cube-out-of-the-bowl/DroidTask_cube_out_of_the_bowl/v10/0"
+      },
+      {
+        "limit_s": 230.0,
+        "sim_s": 230.01,
+        "task": "droid-sim-v0/droid-place-mug-on-table/DroidTask_place_mug_on_table/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-blocks-in-the-bowl/DroidTask_blocks_in_the_bowl/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 34.32,
+        "task": "droid-sim-v0/droid-move-basket-right/DroidTask_move_basket_right/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-cube-in-drawer-close/DroidTask_cube_in_drawer_close/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 114.378,
+        "task": "droid-sim-v0/droid-blocks-out-of-bowl/DroidTask_blocks_out_of_bowl/v10/0"
+      },
+      {
+        "limit_s": 220.0,
+        "sim_s": 32.67,
+        "task": "droid-sim-v0/droid-banana-out-of-bowl/DroidTask_banana_out_of_bowl/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-pen-from-cup-to-book/DroidTask_pen_from_cup_to_book/v10/0"
+      },
+      {
+        "limit_s": 150.0,
+        "sim_s": 150.018,
+        "task": "droid-sim-v0/droid-marker-beside-the-mug/DroidTask_marker_beside_the_mug/v10/0"
+      },
+      {
+        "limit_s": 200.0,
+        "sim_s": 200.046,
+        "task": "droid-sim-v0/droid-toy-onto-the-plate/DroidTask_toy_onto_the_plate/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 24.75,
+        "task": "droid-sim-v0/droid-blue-cup-on-the-tray/DroidTask_blue_cup_on_the_tray/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 104.94,
+        "task": "droid-sim-v0/droid-move-bowl-right/DroidTask_move_bowl_right/v10/0"
+      },
+      {
+        "limit_s": 200.0,
+        "sim_s": 16.368,
+        "task": "droid-sim-v0/droid-cup-in-the-drawer/DroidTask_cup_in_the_drawer/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 200.046,
+        "task": "droid-sim-v0/droid-lid-off-the-pan/DroidTask_lid_off_the_pan/v10/0"
+      },
+      {
+        "limit_s": 180.0,
+        "sim_s": 180.048,
+        "task": "droid-sim-v0/droid-pen-in-the-bowl/DroidTask_pen_in_the_bowl/v10/0"
+      },
+      {
+        "limit_s": 220.0,
+        "sim_s": 22.77,
+        "task": "droid-sim-v0/droid-marker-out-of-the-mug/DroidTask_marker_out_of_the_mug/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-flip-the-cup-over/DroidTask_flip_the_cup_over/v10/0"
+      },
+      {
+        "limit_s": 230.0,
+        "sim_s": 20.526,
+        "task": "droid-sim-v0/droid-turn-the-marker-right/DroidTask_turn_the_marker_right/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 129.624,
+        "task": "droid-sim-v0/droid-bottle-from-box-to-table/DroidTask_bottle_from_box_to_table/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 27.192,
+        "task": "droid-sim-v0/droid-move-box-left/DroidTask_move_box_left/v10/0"
+      },
+      {
+        "limit_s": 160.0,
+        "sim_s": 160.05,
+        "task": "droid-sim-v0/droid-fork-inside-open-drawer/DroidTask_fork_inside_open_drawer/v10/0"
+      },
+      {
+        "limit_s": 200.0,
+        "sim_s": 70.818,
+        "task": "droid-sim-v0/droid-place-cube-on-table/DroidTask_place_cube_on_table/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 21.582,
+        "task": "droid-sim-v0/droid-pen-out-of-the-glass/DroidTask_pen_out_of_the_glass/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-spoon-in-cup-then-table/DroidTask_spoon_in_cup_then_table/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 75.438,
+        "task": "droid-sim-v0/droid-bottle-on-the-tray/DroidTask_bottle_on_the_tray/v10/0"
+      },
+      {
+        "limit_s": 230.0,
+        "sim_s": 69.036,
+        "task": "droid-sim-v0/droid-move-marker-left/DroidTask_move_marker_left/v10/0"
+      },
+      {
+        "limit_s": 230.0,
+        "sim_s": 230.01,
+        "task": "droid-sim-v0/droid-knife-in-the-drawer/DroidTask_knife_in_the_drawer/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-orange-block-on-green-block/DroidTask_orange_block_on_green_block/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-stack-the-cups/DroidTask_stack_the_cups/v10/0"
+      },
+      {
+        "limit_s": 230.0,
+        "sim_s": 230.01,
+        "task": "droid-sim-v0/droid-screwdriver-from-cup-to-table/DroidTask_screwdriver_from_cup_to_table/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-bottle-on-top-of-book/DroidTask_bottle_on_top_of_book/v10/0"
+      },
+      {
+        "limit_s": 140.0,
+        "sim_s": 74.91,
+        "task": "droid-sim-v0/droid-move-mug-left/DroidTask_move_mug_left/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-screwdriver-in-drawer-close/DroidTask_screwdriver_in_drawer_close/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 21.252,
+        "task": "droid-sim-v0/droid-cube-from-box-to-table/DroidTask_cube_from_box_to_table/v10/0"
+      },
+      {
+        "limit_s": 230.0,
+        "sim_s": 53.79,
+        "task": "droid-sim-v0/droid-move-mug-right/DroidTask_move_mug_right/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-sponge-out-of-the-drawer/DroidTask_sponge_out_of_the_drawer/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-cube-out-of-the-basket/DroidTask_cube_out_of_the_basket/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 79.266,
+        "task": "droid-sim-v0/droid-move-pan-left/DroidTask_move_pan_left/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-yellow-block-in-blue-cup/DroidTask_yellow_block_in_blue_cup/v10/0"
+      },
+      {
+        "limit_s": 200.0,
+        "sim_s": 200.046,
+        "task": "droid-sim-v0/droid-cup-on-the-notebook/DroidTask_cup_on_the_notebook/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-move-spoon-left/DroidTask_move_spoon_left/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 63.03,
+        "task": "droid-sim-v0/droid-cup-out-of-the-box/DroidTask_cup_out_of_the_box/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 52.536,
+        "task": "droid-sim-v0/droid-move-spoon-right/DroidTask_move_spoon_right/v10/0"
+      },
+      {
+        "limit_s": 230.0,
+        "sim_s": 230.01,
+        "task": "droid-sim-v0/droid-marker-in-bowl/DroidTask_marker_in_bowl/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-move-toy-left/DroidTask_move_toy_left/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 65.472,
+        "task": "droid-sim-v0/droid-mug-out-of-the-box/DroidTask_mug_out_of_the_box/v10/0"
+      },
+      {
+        "limit_s": 140.0,
+        "sim_s": 56.166,
+        "task": "droid-sim-v0/droid-put-cube-in-bowl/DroidTask_put_cube_in_bowl/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-unstack-the-boxes/DroidTask_unstack_the_boxes/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 239.976,
+        "task": "droid-sim-v0/droid-yellow-block-in-cup/DroidTask_yellow_block_in_cup/v10/0"
+      },
+      {
+        "limit_s": 241.0,
+        "sim_s": 19.008,
+        "task": "droid-sim-v0/droid-flip-over-the-plate/DroidTask_flip_over_the_plate/v10/0"
+      }
+    ],
+    "success_rate": 0.4727272727272727,
+    "unscored": 0
+  },
+  "started_at": "2026-12-10T16:36:40.111940Z",
+  "state": "succeeded"
+}

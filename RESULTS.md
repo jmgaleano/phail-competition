@@ -422,3 +422,90 @@ wsl -d Ubuntu-24.04 -- bash -c "set -o pipefail; cd /mnt/c/dev/PhAIL/phail-compe
 | **`rc4.2` (`max_sec=0.65`) vs `rc4.2` (`max_sec=1.2`)** | `19` | `7` | `5` | `69` | `+0.020` | `0.7744` |
 
 - **Verdict:** Both `rc4.2` arms beat `rc3a` by **`+5.0` to `+7.0` points** on strict (`+7.0` to `+10.0` points on native) while running `~49 ms` faster (`275.6 ms` vs `324.9 ms`), with lower median queue wait (`515 ms` vs `554 ms`), conservative FR3-safe accelerations (`14 rad/s²`), and bounded camera fallback. **`rc4.2` (`max_sec=0.65`)** is the leading candidate (`26/100`, `+7.0` pts over `rc3a`, `p=0.1185`). *(Note: RoboLab cannot be tested locally; cloud submission is the only RoboLab check for the winner.)*
+
+---
+
+## 18. Cloud Submission #4 (`5958471fc97e5a31`, `rc4.2 max_sec=0.65`, `competition.sim_stage_2_v5`)
+
+- **Submitted:** `2026-12-09 12:39:34 EST` (`17:39:34 UTC`), **`finished`** (`17:58:17Z → 21:02:24Z`, `3h 04m`, `210/210` ep, `0` errors).
+- **Replay:** `https://app.positronic.ro/v/7d/_UUUPrqcnA2k_XOhsb5VQA/` (expires `2026-12-16T18:29:15Z`). Artifacts saved to `evals/cloud_5958471fc97e5a31_rc4_2/`.
+- **Exact Pushed Digest:** `docker.io/galeano1/flux3-action@sha256:f6913db50e76b9ef18770c76db6b44481069101119f05e9b023acd9c42d646b5`
+- **Git Commit / Tag:** `768a87d2214546784569674a45499dedbca614e5` / `submit-rc4.2-2026-12-09`
+- **Compliance & Reproducibility:** `/opt/flux3_action/LICENSE.md` (`19,593 B`) and `/opt/flux3_action/NOTICE` (`1,547 B`) verified inside image; root Apache-2.0 `LICENSE` + `README.md` added; fresh-clone build in `/tmp/phail_repro_rc4_2` passed cleanly with auto-cloned `positronic@05afff75`.
+- **Step 7 Local Gates:** ALL PASS (`--network=none` offline `151 s`, `19,622 MiB`; 12× gate `24/24`, `19,699 / 24,192 MiB`, Wave 1 `3.676 s` / Wave 2 `2.876 s`, `0` recompiles; `10/10` dual-order bitwise replay `0.0` diff; 12× burst `115` calls, `0` errors, `19,853 MiB`).
+- **4-Run Stage-2 Cloud Comparison (`competition.sim_stage_2_v5`):**
+
+| Run | Sub ID | `molmo.stage_2` | `molmo.lab_v5` | **Molmo (105)** | `robolab.stage_2` | `robolab.lab_v5` | **RoboLab (105)** | **TOTAL** | 4-Eval Mean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `rc3a` (Dec 7) | `125606c7` | `0.1800` (9/50) | `0.4545` (25/55) | `32.4%` | `0.6865` | `0.4000` (22/55) | `53.6%` | **`43.01%`** | `43.03%` |
+| `rc4.1` (Dec 8) | `3eecb68f` | `0.1800` (9/50) | `0.3091` (17/55) | `24.8%` | `0.5366` | `0.3818` (21/55) | `45.6%` | **`35.16%`** | `35.19%` |
+| `rc3a` (Dec 8) | `74ec2a70` | `0.1600` (8/50) | `0.3091` (17/55) | `23.8%` | `0.5482` | `0.3636` (20/55) | `45.2%` | **`34.48%`** | `34.52%` |
+| **`rc4.2` (Dec 9)** | **`5958471f`** | **`0.1800`** (9/50) | **`0.3636`** (20/55) | **`27.6%`** | **`0.6649`** | **`0.3273`** (18/55) | **`48.8%`** | **`38.21%`** | **`38.39%`** |
+| `rc4.2` Try 1/4 (Dec 10) | `f46c76d4` | `0.1600` (8/50) | `0.3273` (18/55) | `24.8%` | `0.6433` | `0.3273` (18/55) | `47.8%` | `36.27%` | `36.45%` |
+| **`rc4.2` Try 2/4 (Dec 10 — FINAL LOCKED)** | **`7185c4b9`** | **`0.2000`** (10/50) | **`0.4727`** (26/55) | **`34.3%`** | **`0.6525`** | **`0.4364`** (24/55) | **`53.9%`** | **`44.11%`** | **`44.04%`** |
+
+- **`rc4.2` Cloud Telemetry:** `molmo.stage_2` (`Inf p50 = 296.0 ms`, `Q p50 = 1156.6 ms`, `Q max = 2657 ms`); `molmo.lab_v5` (`295.7 ms`, `1174.1 ms`, `2913 ms`); `robolab.stage_2` (`301.8 ms`, `1.1 ms`, `2913 ms`, `10,728` cumulative calls, `C/S/L = 157/21/1`); `robolab.lab_v5` (`301.4 ms`, `1.1 ms`, `2657 ms`).
+- **Takeaway:** `rc4.2` (`38.21%`) beat both Dec 8 runs (`rc3a_d8` `+3.73%`, `rc4.1_d8` `+3.05%`), with a major `robolab.stage_2` recovery (`0.6649`, `+11.7%` vs `rc3a_d8`, `+12.8%` vs `rc4.1_d8`) and `+5.5%` on `molmo.lab_v5` vs Dec 8, while preserving `14 rad/s²` FR3 limits.
+
+---
+
+## 19. Real-Robot Franka FR3 Validation of Locked `rc4.2` (`445ba6dda6739b7b`)
+
+- **Run ID:** `445ba6dda6739b7b` (`finished`, `2026-12-09 21:53:31Z → 22:02:51Z`, **`9m 20s`** total for 4 episodes, `policy_preset: production`, `cap_per_episode_sec: 120`, `16.0 credits` max hold).
+- **Exact Image:** `docker.io/galeano1/flux3-action@sha256:f6913db50e76b9ef18770c76db6b44481069101119f05e9b023acd9c42d646b5` (`rc4.2`).
+- **Outcome:** **`4/4` succeeded (`100%`, `kept=4, judged=4, succeeded=4`, `0` faults/safety aborts)**:
+  - `sponge-in-bowl`: **2/2 succeeded** (6 clutter objects)
+  - `close-the-drawer`: **2/2 succeeded** (6 clutter objects, contact-rich articulated push)
+- **Video & Report Links (expire `2026-12-16 22:03Z`):**
+  - Replay: `https://app.positronic.ro/v/7d/nrAS7nNMvrfjjhIpiMhebA/`
+  - Report: `https://app.positronic.ro/v/7d/-hzy8U9Mt2Ts7ZavgnTF2Q/`
+- **Combined Real-Franka Record (`rc3b` + `rc4.2`):** **`6/6` (`100%`)** across 3 distinct cluttered tasks (`banana-on-left-plate` 2/2, `sponge-in-bowl` 2/2, `close-the-drawer` 2/2), zero FR3 faults.
+
+---
+
+## 20. Real-Robot Franka FR3 Generalization Suite (`f9f165b8a5673d9`, Locked `rc4.2`)
+
+- **Run ID:** `f9f165b8a5673d9` (`finished`, `2026-12-10 13:26:39Z → 13:57:15Z`, `2.5` robot-min total, median episode `23 s`, `cap_per_episode_sec: 120`, `policy_preset: production`, side camera `right`, **`15.0` credits actual cost** / `24.0` max hold, `31.3333` credits remaining).
+- **Exact Image:** `docker.io/galeano1/flux3-action@sha256:f6913db50e76b9ef18770c76db6b44481069101119f05e9b023acd9c42d646b5` (`rc4.2`).
+- **Judged Outcome (`kept=6, judged=6, succeeded=3`, `0` timeouts, `0` safety stops):**
+  - `open-the-drawer` (8 clutter objects): **`2/2` (100%)** — solved in 14–16 s (`FrankaOpen*` was 0/4 in sim!)
+  - `marker-in-mug` (7 clutter objects): **`1/2` (50%)** — solved in 38 s
+  - `stack-the-cups` (6 clutter objects, 2-item task): **`0/2` (0% full)** — 1/2 stacked 1 of 2 cups cleanly at 12 s
+- **Video & Report Links (expire `2026-12-17`):**
+  - Replay: `https://app.positronic.ro/v/7d/LPUvV-6SMikKdA1ydGdsWA/`
+  - Report: `https://app.positronic.ro/v/7d/0pwWA7HEAOsJW_5RcUsJIg/`
+- **Updated Combined Real-Franka Record:** **`9/12` (`75.0%`)** overall (`7/10` = `70.0%` on locked `rc4.2`) across 6 diverse cluttered tasks, **`0/12` (`0%`) safety stops**.
+
+---
+
+## 21. Final Real-Robot Showcase (`4248bafbf032332e`), Final `fold-the-towel` (`18cec4eb4bb59780`), & Competition Archive Wrap-Up
+
+### Final Stage-2 Competition Standing (Closed `2026-12-13 00:00Z`)
+- **Final Locked Entry:** `7185c4b91ae60917` (`flux3-rc4-2`, Dec 10, `sha256:f6913db50e76b9ef18770c76db6b44481069101119f05e9b023acd9c42d646b5`)
+- **Final Leaderboard Rank:** **`#26` / 68** at **`0.4411`** (`latest_submission` rule; `#10` cutoff = `0.5861`, `#1` = `0.6972`)
+  - `molmo.stage_2`: `0.2000` (10/50) | `molmo.lab_v5`: `0.4727` (26/55) | `robolab.stage_2`: `0.6525` | `robolab.lab_v5`: `0.4364` (24/55)
+
+### Real-Robot Hard-Task Showcase (`4248bafbf032332e`, Locked `rc4.2`)
+- **Run ID:** `4248bafbf032332e` (`plans/rc4_2_real_robot_showcase.yaml`, `cap_per_episode_sec: 90`, `policy_preset: production`, `27.0` credits actual cost / `28.0` max hold, `4.33` credits remaining).
+- **Judged Outcome (`kept=8, judged=8, succeeded=2` = `25.0%`):**
+  - `flip-over-the-plate`: **`1/2` (50%)** (`90s T`, `29s S`)
+  - `three-spoons-into-grey-tote`: **`1/2` (50%)** (`88s S`, `90s T`)
+  - `cup-in-drawer-then-close`: **`0/2` (0%)** (`90s Safety`, `90s T`)
+  - `fold-the-towel`: **`0/2` (0%)** (`90s`, `90s`)
+- **Updated Combined Real-Franka Record (before final `fold-the-towel`):** **`11/20` (`55.0%`)** across 10 diverse cluttered tasks (`9/18` = `50.0%` on locked `rc4.2`, `2/2` on `rc3b`).
+
+### Final Credit Burn: `fold-the-towel` (`18cec4eb4bb59780`)
+- **Run ID:** `18cec4eb4bb59780` (`plans/rc4_2_fold_towel_final.yaml`, filed `2026-12-13 06:32:05Z`, `cap_per_episode_sec: 120`, `episodes_per_endpoint: 1`, `4.0` credits held, `0.33` credits unreserved, `queue_position: 2` at archive time).
+
+### Local Archive Inventory
+All real-robot replays (`.rrd` files — kept locally on disk, gitignored), HTML reports, episode metadata, and Stage-2 cloud JSON/log outputs are archived under `evals/`:
+- **Summary:** `evals/archive_summary.json`
+- **Real-robot archives (`20` `.rrd` replays, `119.7 MB` total):**
+  - `evals/real_robot_archive/6d093a055ec16973/` (`2` RRDs, `5.6 MB`, `2/2`)
+  - `evals/real_robot_archive/445ba6dda6739b7b/` (`4` RRDs, `9.1 MB`, `4/4`)
+  - `evals/real_robot_archive/f9f165b8a5673d9/` (`6` RRDs, `22.0 MB`, `3/6`)
+  - `evals/real_robot_archive/4248bafbf032332e/` (`8` RRDs, `83.0 MB`, `2/8`)
+- **Cloud Stage-2 archives:**
+  - `evals/cloud_5958471fc97e5a31/` (`rc4.2` Try 1, mean `0.3840`)
+  - `evals/cloud_f46c76d4fad929c/` (`rc4.2` Try 1.5, mean `0.3645`)
+  - `evals/cloud_7185c4b91ae60917/` (`rc4.2` Final Locked, mean `0.4404` / leaderboard `0.4411`)

@@ -1,0 +1,621 @@
+{
+  "artifact_location": "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/",
+  "attempt_location": null,
+  "episode_locations": [
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/1/episodes/000000000000/000000000111/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/2/episodes/000000000000/000000000108/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/3/episodes/000000000000/000000000095/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/4/episodes/000000000000/000000000069/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/5/episodes/000000000000/000000000101/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/6/episodes/000000000000/000000000109/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/7/episodes/000000000000/000000000102/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/8/episodes/000000000000/000000000112/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/9/episodes/000000000000/000000000096/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/10/episodes/000000000000/000000000110/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/11/episodes/000000000000/000000000103/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/12/episodes/000000000000/000000000070/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/13/episodes/000000000000/000000000104/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/14/episodes/000000000000/000000000071/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/15/episodes/000000000000/000000000111/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/16/episodes/000000000000/000000000112/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/17/episodes/000000000000/000000000105/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/18/episodes/000000000000/000000000113/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/19/episodes/000000000000/000000000097/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/20/episodes/000000000000/000000000072/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/21/episodes/000000000000/000000000114/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/22/episodes/000000000000/000000000113/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/23/episodes/000000000000/000000000098/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/24/episodes/000000000000/000000000073/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/25/episodes/000000000000/000000000106/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/26/episodes/000000000000/000000000074/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/27/episodes/000000000000/000000000099/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/28/episodes/000000000000/000000000115/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/29/episodes/000000000000/000000000107/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/30/episodes/000000000000/000000000114/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/31/episodes/000000000000/000000000108/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/32/episodes/000000000000/000000000100/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/33/episodes/000000000000/000000000115/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/34/episodes/000000000000/000000000116/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/35/episodes/000000000000/000000000075/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/36/episodes/000000000000/000000000109/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/37/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/38/episodes/000000000000/000000000117/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/39/episodes/000000000000/000000000116/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/40/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/41/episodes/000000000000/000000000101/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/42/episodes/000000000000/000000000117/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/43/episodes/000000000000/000000000102/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/44/episodes/000000000000/000000000118/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/45/episodes/000000000000/000000000076/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/46/episodes/000000000000/000000000002/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/47/episodes/000000000000/000000000118/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/48/episodes/000000000000/000000000119/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/49/episodes/000000000000/000000000110/",
+    "s3://pp-artifacts-uk-south2/users/56b68071b0c7ce4d/submissions/6fb6a9041d50e8e6/attempts/50/episodes/000000000000/000000000103/"
+  ],
+  "error": null,
+  "reason_code": null,
+  "run_id": "44ef0bf43f72769d",
+  "scores": {
+    "episodes": 50,
+    "per_task": {
+      "molmospaces-bench-v1/holodeck-objaverse/FrankaCloseHardBench/FrankaCloseHardBench_20260206_json_benchmark/115": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/holodeck-objaverse/FrankaOpenHardBench/FrankaOpenHardBench_20260206_json_benchmark/1621": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1011": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1133": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/295": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/772": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/holodeck-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/0": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/holodeck-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/927": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/ithor/FrankaCloseDataGenConfig/FrankaCloseDataGenConfig_20260123_json_benchmark/445": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/ithor/FrankaCloseDataGenConfig/FrankaCloseDataGenConfig_20260123_json_benchmark/862": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/ithor/FrankaCloseHardBench/FrankaCloseHardBench_20260206_json_benchmark/628": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/ithor/FrankaOpenDataGenConfig/FrankaOpenDataGenConfig_20260123_json_benchmark/211": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/ithor/FrankaOpenDataGenConfig/FrankaOpenDataGenConfig_20260123_json_benchmark/422": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaOpenHardBench/FrankaOpenHardBench_20260206_json_benchmark/1544": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/173": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/276": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/561": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/574": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/592": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/895": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/909": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/971": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/985": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1146": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1433": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/280": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/328": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/365": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/525": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/561": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/595": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/696": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/788": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/912": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1648": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/659": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/789": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1054": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1068": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1665": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1235": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1557": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1697": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/951": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceColorHardBench/FrankaPickandPlaceColorHardBench_20260304_json_benchmark/17": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceColorHardBench/FrankaPickandPlaceColorHardBench_20260304_json_benchmark/79": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceColorHardBench/FrankaPickandPlaceColorHardBench_20260304_json_benchmark/896": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceNextToHardBench/FrankaPickandPlaceNextToHardBench_20260305_json_benchmark/29": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceNextToHardBench/FrankaPickandPlaceNextToHardBench_20260305_json_benchmark/319": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceNextToHardBench/FrankaPickandPlaceNextToHardBench_20260305_json_benchmark/745": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      }
+    },
+    "primary": 0.18,
+    "sim_time": [
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/173"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 19.998,
+        "task": "molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/295"
+      },
+      {
+        "limit_s": 47.0,
+        "sim_s": 45.012,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/280"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 39.996,
+        "task": "molmospaces-bench-v1/holodeck-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/0"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 9.306,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/276"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 19.998,
+        "task": "molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/772"
+      },
+      {
+        "limit_s": 47.0,
+        "sim_s": 45.012,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/328"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 39.996,
+        "task": "molmospaces-bench-v1/holodeck-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/927"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 39.996,
+        "task": "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceColorHardBench/FrankaPickandPlaceColorHardBench_20260304_json_benchmark/17"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceNextToHardBench/FrankaPickandPlaceNextToHardBench_20260305_json_benchmark/319"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 10.758,
+        "task": "molmospaces-bench-v1/ithor/FrankaCloseDataGenConfig/FrankaCloseDataGenConfig_20260123_json_benchmark/862"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 7.194,
+        "task": "molmospaces-bench-v1/holodeck-objaverse/FrankaCloseHardBench/FrankaCloseHardBench_20260206_json_benchmark/115"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/ithor/FrankaOpenDataGenConfig/FrankaOpenDataGenConfig_20260123_json_benchmark/211"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaOpenHardBench/FrankaOpenHardBench_20260206_json_benchmark/1544"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 6.93,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/561"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 19.998,
+        "task": "molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1011"
+      },
+      {
+        "limit_s": 47.0,
+        "sim_s": 45.012,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/365"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 11.088,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/659"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/574"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 19.998,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1146"
+      },
+      {
+        "limit_s": 47.0,
+        "sim_s": 45.012,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/525"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 39.996,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/789"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/592"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 19.998,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1433"
+      },
+      {
+        "limit_s": 47.0,
+        "sim_s": 45.012,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/561"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 39.996,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1648"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 24.222,
+        "task": "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceColorHardBench/FrankaPickandPlaceColorHardBench_20260304_json_benchmark/79"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceNextToHardBench/FrankaPickandPlaceNextToHardBench_20260305_json_benchmark/29"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/909"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 19.998,
+        "task": "molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1068"
+      },
+      {
+        "limit_s": 47.0,
+        "sim_s": 45.012,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/912"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 39.996,
+        "task": "molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/951"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/971"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 19.998,
+        "task": "molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1665"
+      },
+      {
+        "limit_s": 47.0,
+        "sim_s": 45.012,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/595"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 39.996,
+        "task": "molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1557"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 6.864,
+        "task": "molmospaces-bench-v1/ithor/FrankaCloseDataGenConfig/FrankaCloseDataGenConfig_20260123_json_benchmark/445"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/ithor/FrankaCloseHardBench/FrankaCloseHardBench_20260206_json_benchmark/628"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/ithor/FrankaOpenDataGenConfig/FrankaOpenDataGenConfig_20260123_json_benchmark/422"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/holodeck-objaverse/FrankaOpenHardBench/FrankaOpenHardBench_20260206_json_benchmark/1621"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/985"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 19.998,
+        "task": "molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1054"
+      },
+      {
+        "limit_s": 47.0,
+        "sim_s": 45.012,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/696"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 35.64,
+        "task": "molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1697"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 39.996,
+        "task": "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceColorHardBench/FrankaPickandPlaceColorHardBench_20260304_json_benchmark/896"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 30.03,
+        "task": "molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceNextToHardBench/FrankaPickandPlaceNextToHardBench_20260305_json_benchmark/745"
+      },
+      {
+        "limit_s": 32.0,
+        "sim_s": 7.062,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/895"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 19.998,
+        "task": "molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1133"
+      },
+      {
+        "limit_s": 47.0,
+        "sim_s": 45.012,
+        "task": "molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/788"
+      },
+      {
+        "limit_s": 41.0,
+        "sim_s": 39.996,
+        "task": "molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1235"
+      }
+    ],
+    "success_rate": 0.18,
+    "unscored": 0
+  },
+  "started_at": "2026-12-08T03:56:36.660807Z",
+  "state": "succeeded"
+}

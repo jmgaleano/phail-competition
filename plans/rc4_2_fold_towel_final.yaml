@@ -1,0 +1,17 @@
+# Final real-robot episode using remaining 4.33 credits (approved 2026-12-13 01:31 EST).
+# 1 episode x (2.0 + 2.0 min x 1.0) = 4.0 credits max hold (out of 4.33 available).
+
+request_type:
+  type: private_eval
+  org: user-56b68071b0c7ce4d
+rig_shape: franka
+policy_preset: production
+cap_per_episode_sec: 120
+tasks:
+  - fold-the-towel
+endpoints:
+  - name: flux3-rc4-2
+    kind: image
+    wire: websocket
+    image: docker.io/galeano1/flux3-action@sha256:f6913db50e76b9ef18770c76db6b44481069101119f05e9b023acd9c42d646b5
+episodes_per_endpoint: 1

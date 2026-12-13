@@ -1,0 +1,22 @@
+# Real-robot validation plan for rc4.2 (final locked image, submit-rc4.2-2026-12-09).
+# Explicitly approved by user on 2026-12-09 14:38 EST ("stay under 20 credits").
+#
+# Credit hold calculation (tariff: 2.0 credits/ep + 1.0 credit/min, 10s rounding):
+#   2 tasks x 2 episodes = 4 episodes x (2.0 + 2.0 min x 1.0) = 16.0 credits max hold (< 20).
+#   (Actual charge is lower if episodes finish before the 120 s cap.)
+
+request_type:
+  type: private_eval
+  org: user-56b68071b0c7ce4d
+rig_shape: franka
+policy_preset: production
+cap_per_episode_sec: 120
+tasks:
+  - sponge-in-bowl
+  - close-the-drawer
+endpoints:
+  - name: flux3-rc4-2
+    kind: image
+    wire: websocket
+    image: docker.io/galeano1/flux3-action@sha256:f6913db50e76b9ef18770c76db6b44481069101119f05e9b023acd9c42d646b5
+episodes_per_endpoint: 2

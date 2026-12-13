@@ -41,6 +41,19 @@ hf_cache/
 # Local eval outputs, datasets, videos, and logs
 evals/*
 !evals/.gitkeep
+!evals/archive_summary.json
+!evals/real_robot_archive/
+evals/real_robot_archive/*
+!evals/real_robot_archive/*/
+evals/real_robot_archive/*/*
+!evals/real_robot_archive/*/episodes.json
+!evals/real_robot_archive/*/dataset_info.json
+!evals/real_robot_archive/*/status.txt
+!evals/cloud_*/
+evals/cloud_*/*
+!evals/cloud_*/*.json
+!evals/cloud_*/status.txt
+*.rrd
 *.log
 *.mp4
 *.mkv
