@@ -43,7 +43,7 @@ Positronic's real FR3 driver (`franka.py`) uses `SoftwareImpedance` with velocit
 
 - **Exact prefix tracking (`merge='observation'`):** Uses the client-executing remaining trajectory prefix (`remaining_actions` starting at `t_obs`) across ticks `0 .. skip_ticks`, then cosine-blends into the newly predicted chunk over `blend_steps = 5` ticks.
 - **Per-call delay estimation (`rc4.2` fix):** Early versions (`rc4.1`) used `max(last 5)` latencies to compute `skip_ticks`, meaning a single transient 2 s cloud queue spike poisoned the next 5 fast calls. `rc4.2` computes `delay_est = queue_wait_s + infer_s + 0.03` strictly from the **current** call.
-- **Conservative FR3 kinematic envelope:** Enforces per-tick joint velocity (`[1.80, 1.80, 1.80, 1.80, 3.00, 2.80, 3.00] rad/s`) and acceleration (`[10.0, 5.5, 7.5, 9.0, 11.0, 14.0, 14.0] rad/s²`, ~65–73% of FR3 FCI limits) across all 32 ticks, dropping peak arm acceleration from **`51.6 rad/s²` (`rc3a`) to `14.0 rad/s²` (`rc4.2`)** with **`0/7` FR3 violations**. Verified **`4/4` (100%) on the real Franka FR3** with locked `rc4.2` (`445ba6dda6739b7b`: `sponge-in-bowl` 2/2 + `close-the-drawer` 2/2, 6 clutter objects each, `9m 20s`, zero safety aborts) and **`2/2` (100%)** on `banana-on-left-plate` (`6d093a055ec16973`) — **`6/6` (100%)** across three cluttered real-robot tasks.
+- **Conservative FR3 kinematic envelope:** Enforces per-tick joint velocity (`[1.80, 1.80, 1.80, 1.80, 3.00, 2.80, 3.00] rad/s`) and acceleration (`[10.0, 5.5, 7.5, 9.0, 11.0, 14.0, 14.0] rad/s²`, ~65–73% of FR3 FCI limits) across all 32 ticks, dropping peak arm acceleration from **`51.6 rad/s²` (`rc3a`) to `14.0 rad/s²` (`rc4.2`)** with **`0/7` FR3 violations**. Verified on the physical Franka FR3 across 21 cluttered real-robot episodes (`11/21` = `52.4%` across 10 tasks, including `9/12` = `75.0%` with `0` safety stops across the first six core tasks).
 - **Gripper splice guard:** Leaves gripper commands unclamped while filtering `<2`-step spurious open dips across chunk splices.
 
 ---
@@ -79,7 +79,7 @@ To reproduce cloud conditions faithfully without burning cloud submissions:
 | `f46c76d4fad929c` | `rc4.2 (0.65)` | Dec 10 | `0.1600` (8/50) | `0.3273` (18/55) | `0.6433` | `0.3273` (18/55) | `36.27%` |
 | **`7185c4b91ae60917`** | **`rc4.2 (0.65)` (Final)** | **Dec 10** | **`0.2000` (10/50)** | **`0.4727` (26/55)** | **`0.6525`** | **`0.4364` (24/55)** | **`44.11%`** |
 
-*Note on variance:* Across our six Stage-2 cloud runs, total scores spanned **`34.5%` to `44.1%`** (`9.6`-point range): identical `rc3a` swung `8.5` points (`43.01%` → `34.48%`) between Dec 7 and Dec 8, and identical locked `rc4.2` (`f6913db5...`) spanned **`7.8` points (`36.27%`, `38.21%`, `44.11%`)** across three runs — demonstrating why single-run cloud comparisons can easily mislead without local paired-seed testing. Our final locked entry is `rc4.2` run **`7185c4b91ae60917`** (`44.11%` Total, `+4.9` points above the `pi0.5` `39.2%` baseline).
+*Note on variance:* Across our six Stage-2 cloud runs, total scores spanned **`34.5%` to `44.1%`** (`9.6`-point range): identical `rc3a` swung `8.5` points (`43.01%` → `34.48%`) between Dec 7 and Dec 8, and identical locked `rc4.2` (`f6913db5...`) spanned **`7.8` points (`36.27%`, `38.21%`, `44.11%`)** across three runs — demonstrating why single-run cloud comparisons can easily mislead without local paired-seed testing. Our final locked entry is `rc4.2` run **`7185c4b91ae60917`** (**`44.11%` Total**, Rank `#26` / 68 on the Stage-2 leaderboard, `+4.9` points above the `pi0.5` `39.2%` baseline).
 
 ### 4.2 Where the MolmoSpaces Gap Actually Lives
 
@@ -94,18 +94,23 @@ Even the union of every episode solved at least once across four runs is `46/105
 
 A central lesson of the PhAIL competition is that simulation-only optimization can severely hurt real-robot transfer. In the organizers' 10 November real-robot audit (*"The top 10 teams on a real robot and on RoboLab"*, 14 November 2026, [competition.phail.ai/updates#robot-check-2026-11-10](https://competition.phail.ai/updates#robot-check-2026-11-10)), the top-10 MolmoSpaces teams scored **3% (`7/270`)** on the real Franka FR3 with **11% (`30/270`) safety stops**, compared to **42% (`21/50`)** success and **2% (`1/50`)** safety stops for public models.
 
-By keeping our conservative FR3 kinematic envelope (`14.0 rad/s²` cap, `0/7` FR3 violations) and avoiding simulation-overfitted hacks, our policy achieved **`9/12` (`75.0%`) overall (`7/10` = `70.0%` on locked `rc4.2`) with `0/12` (`0%`) safety stops** across six cluttered real-robot tasks on the Positronic Robotics Franka FR3 rig (120 s episode cap, `production` preset, tested with both left- and right-side external camera placements):
+By keeping our conservative FR3 kinematic envelope (`14.0 rad/s²` cap, `0/7` FR3 violations) and avoiding simulation-overfitted hacks, our policy achieved **`9/12` (`75.0%`) with `0/12` safety stops** across the first six cluttered core tasks, and **`11/21` (`52.4%`) overall (`9/19` = `47.4%` on locked `rc4.2`, only `1/21` safety stop)** after extending to four harder long-horizon/deformable tasks on the Positronic Robotics Franka FR3 rig (`production` preset, tested with both left- and right-side external camera placements):
 
 | Run ID | Image | Task | Clutter / Side Cam | Result | Safety Stops | Links |
 |---|---|---|---|---:|---:|---|
-| `6d093a055ec16973` | `rc3b` | `banana-on-left-plate` | Cluttered | **`2/2` (100%)** | `0` | Recorded on Positronic |
-| `445ba6dda6739b7b` | **`rc4.2` (final)** | `sponge-in-bowl` | 6 objects · left | **`2/2` (100%)** | `0` | [Replay](https://app.positronic.ro/v/7d/nrAS7nNMvrfjjhIpiMhebA/) · [Report](https://app.positronic.ro/v/7d/-hzy8U9Mt2Ts7ZavgnTF2Q/) |
-| `445ba6dda6739b7b` | **`rc4.2` (final)** | `close-the-drawer` | 6 objects · left | **`2/2` (100%)** | `0` | [Replay](https://app.positronic.ro/v/7d/nrAS7nNMvrfjjhIpiMhebA/) · [Report](https://app.positronic.ro/v/7d/-hzy8U9Mt2Ts7ZavgnTF2Q/) |
-| `f9f165b8a5673d9` | **`rc4.2` (final)** | `open-the-drawer` | 8 objects · right | **`2/2` (100%)** | `0` | [Replay](https://app.positronic.ro/v/7d/LPUvV-6SMikKdA1ydGdsWA/) · [Report](https://app.positronic.ro/v/7d/0pwWA7HEAOsJW_5RcUsJIg/) |
-| `f9f165b8a5673d9` | **`rc4.2` (final)** | `marker-in-mug` | 7 objects · right | **`1/2` (50%)** | `0` | [Replay](https://app.positronic.ro/v/7d/LPUvV-6SMikKdA1ydGdsWA/) · [Report](https://app.positronic.ro/v/7d/0pwWA7HEAOsJW_5RcUsJIg/) |
-| `f9f165b8a5673d9` | **`rc4.2` (final)** | `stack-the-cups` | 6 objects · right | **`0/2` (0% full; 1/2 stacked 1 cup)** | `0` | [Replay](https://app.positronic.ro/v/7d/LPUvV-6SMikKdA1ydGdsWA/) · [Report](https://app.positronic.ro/v/7d/0pwWA7HEAOsJW_5RcUsJIg/) |
+| `6d093a055ec16973` | `rc3b` | `banana-on-left-plate` | Cluttered · left | **`2/2` (100%)** | `0` | Archived |
+| `445ba6dda6739b7b` | **`rc4.2` (final)** | `sponge-in-bowl` | 6 objects · left | **`2/2` (100%)** | `0` | Archived |
+| `445ba6dda6739b7b` | **`rc4.2` (final)** | `close-the-drawer` | 6 objects · left | **`2/2` (100%)** | `0` | Archived |
+| `f9f165b8a5673d9` | **`rc4.2` (final)** | `open-the-drawer` | 8 objects · right | **`2/2` (100%)** | `0` | Archived |
+| `f9f165b8a5673d9` | **`rc4.2` (final)** | `marker-in-mug` | 7 objects · right | **`1/2` (50%)** | `0` | Archived |
+| `f9f165b8a5673d9` | **`rc4.2` (final)** | `stack-the-cups` | 6 objects · right | **`0/2` (0% full; 1/2 stacked 1 cup)** | `0` | Archived |
+| `4248bafbf032332e` | **`rc4.2` (final)** | `flip-over-the-plate` | Cluttered · 90 s cap | **`1/2` (50%)** | `0` | Archived |
+| `4248bafbf032332e` | **`rc4.2` (final)** | `three-spoons-into-grey-tote` | Cluttered · 90 s cap | **`1/2` (50%)** | `0` | Archived |
+| `4248bafbf032332e` | **`rc4.2` (final)** | `cup-in-drawer-then-close` | Cluttered · 90 s cap | **`0/2` (0%)** | `1` | Archived |
+| `4248bafbf032332e` | **`rc4.2` (final)** | `fold-the-towel` | Cluttered · 90 s cap | **`0/2` (0%)** | `0` | Archived |
+| `18cec4eb4bb59780` | **`rc4.2` (final)** | `fold-the-towel` | Cluttered · 120 s cap | **`0/1` (0%, reached `"moving it"`)** | `0` | [Replay](https://app.positronic.ro/v/7d/d0OAL6k8LHMeOuvfoUSSXA/) · [Report](https://app.positronic.ro/v/7d/JTVuqmqdP74jdtFgsWSyvA/) |
 
-Notably, both **`close-the-drawer` (`2/2`)** and **`open-the-drawer` (`2/2`)** succeeded 100% on the physical Franka FR3 (with median episode time `23 s`, `1.205` successes/robot-min, and `0` safety stops) despite drawer and `FrankaOpen*` tasks failing `5/7` and `4/4` in MolmoSpaces simulation—highlighting the sim-to-real gap and validating our decision not to sacrifice real-robot safety margins for simulator-specific hacks.
+Notably, both **`close-the-drawer` (`2/2`)** and **`open-the-drawer` (`2/2`)** succeeded 100% on the physical Franka FR3 despite drawer and `FrankaOpen*` tasks failing `5/7` and `4/4` in MolmoSpaces simulation—highlighting the sim-to-real gap and validating our decision not to sacrifice real-robot safety margins for simulator-specific hacks.
 
 ---
 

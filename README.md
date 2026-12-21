@@ -2,6 +2,11 @@
 
 Offline-capable, 24 GB MIG-safe Docker policy image serving **FLUX 3 Action DROID (`variants/sd-fp8r`, 1-step FP8r)** over the Positronic session protocol (`v3`) for the Nebius × Positronic Physical AI Competition.
 
+- **Technical Write-Up:** [WRITEUP.md](WRITEUP.md) — full architecture, MIG latency-trace methodology, cloud variance analysis, real Franka FR3 results (`11/21` across 10 cluttered tasks), and 7 negative results.
+- **Final Stage-2 Submission:** `7185c4b91ae60917` (**`44.11%` Total**, Rank `#26` / 68)
+- **Built Image Digest:** `docker.io/galeano1/flux3-action@sha256:f6913db50e76b9ef18770c76db6b44481069101119f05e9b023acd9c42d646b5` (tag `submit-rc4.2-2026-12-09`)
+- **Full Logs & Metrics:** [RESULTS.md](RESULTS.md) · [DECISIONS.md](DECISIONS.md) · [FACTS.md](FACTS.md)
+
 ## Key Engineering Highlights
 - **24 GB MIG fit (`~17.8 GiB` container / `~19.6 GiB` peak system VRAM):** Prunes the unused `Qwen3-VL-4B` vision tower (`~415M` params) and untied `lm_head`, keeping exact BF16 text encoding GPU-resident (`~40 ms` cache miss, `0` runtime `torch.compile` recompiles via fixed-length `80`-token prompt bucketing).
 - **Automatic stereo shoulder-camera canonicalization (`camera_detector.py`):** Once-per-session geometric voter with bounded fallback (`max_votes=4`, `min_margin=0.15`, defaulting to canonical stream names) for randomized MolmoSpaces views and unseen real-robot finale stations.
